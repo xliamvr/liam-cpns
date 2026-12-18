@@ -4,8 +4,24 @@
 (function () {
   "use strict";
   const ING = window.CPNS_INGEST;
-  const SUMBER_BAWAAN = { berkas: "bank-bawaan", asal: "Bank orisinal Liam CPNS sesuai kisi-kisi resmi", tautan: "", label: "Bank orisinal Liam CPNS" };
-  const baseQ = (window.CPNS_QUESTIONS || []).map(q => ({ ...q, sumber: q.sumber || SUMBER_BAWAAN, kualitas: q.kualitas || [] }));
+  const SUMBER_BAWAAN = { berkas: "bank-bawaan", asal: "Soal orisinal disusun berdasarkan kisi-kisi & regulasi resmi", tautan: "", label: "KepmenPANRB 674/2026" };
+  const SUMBER_TOPIK_SKB = {
+    "Tata Naskah Dinas": "Peraturan ANRI 5/2021 (Tata Naskah Dinas)",
+    "Kearsipan": "UU 43/2009 (Kearsipan)",
+    "Pelayanan Publik": "UU 25/2009 (Pelayanan Publik)",
+    "Keterbukaan Informasi": "UU 14/2008 (Keterbukaan Informasi Publik)",
+    "Nilai Dasar ASN": "UU 20/2023 (ASN) · BerAKHLAK",
+    "Disiplin ASN": "PP 94/2021 (Disiplin PNS)",
+    "Administrasi Pemerintahan": "UU 30/2014 (Administrasi Pemerintahan)",
+    "SPBE & Aplikasi": "Perpres 95/2018 (SPBE) · SRIKANDI ANRI",
+    "Keamanan Informasi": "UU 27/2022 (Pelindungan Data Pribadi)",
+    "Manajemen Perkantoran": "Peraturan ANRI 5/2021 · UU 25/2009"
+  };
+  function sumberBawaan(q) {
+    if (q.cat === "SKB") return { ...SUMBER_BAWAAN, label: SUMBER_TOPIK_SKB[q.topic] || "Regulasi resmi perkantoran (ANRI/UU ASN)" };
+    return { ...SUMBER_BAWAAN, label: "Kisi-kisi resmi KepmenPANRB 674/2026 (JDIH KemenPANRB)" };
+  }
+  const baseQ = (window.CPNS_QUESTIONS || []).map(q => ({ ...q, sumber: q.sumber || sumberBawaan(q), kualitas: q.kualitas || [] }));
   let Q = [...baseQ];
   let byId = Object.fromEntries(Q.map(q => [q.id, q]));
 
@@ -676,7 +692,7 @@
         <li>SPBE dan aplikasi SRIKANDI — kearsipan dinamis terintegrasi.</li>
       </ul>
       <p class="small muted">Materi resmi SKB disusun instansi dan tidak diterbitkan sebagai kisi-kisi publik tunggal; peta belajar SKB di aplikasi ini disusun dari tugas jabatan dan peraturan di atas, bukan bocoran soal.</p>
-      <p><strong>Bank soal:</strong> soal bawaan adalah soal <em>orisinal</em> yang ditulis untuk aplikasi ini mengikuti kisi-kisi resmi di atas — bukan soal resmi BKN dan tidak diambil dari bimbel mana pun. Setiap soal menampilkan label sumbernya. Soal dari berkas yang diunggah pengguna mencantumkan nama berkas dan label sumber asalnya.</p>
+      <p><strong>Bank soal:</strong> soal bawaan adalah soal <em>orisinal</em> yang disusun berdasarkan kisi-kisi dan regulasi resmi di atas — BKN tidak menerbitkan bank soal resminya, jadi tidak ada aplikasi yang bisa mengklaim soalnya soal resmi BKN. Setiap soal menampilkan dasar resminya (keputusan/undang-undang/peraturan yang menjadi acuan materinya) agar bisa dicek sendiri. Soal dari berkas yang diunggah pengguna mencantumkan nama berkas dan label sumber asalnya.</p>
       <p><strong>Metode belajar:</strong> active recall (practice testing) dan spaced repetition berdasarkan tinjauan Dunlosky dkk. (2013) di <em>Psychological Science in the Public Interest</em> dan meta-analisis sesudahnya; interleaving dari riset Rohrer dkk. Simulasi CAT meniru format resmi BKN.</p>
       <p class="small muted">Selalu cocokkan jadwal dan ketentuan akhir dengan pengumuman resmi instansi dan SSCASN. Aplikasi ini alat belajar pribadi, bukan kanal resmi pemerintah, dan tidak menjanjikan kelulusan.</p>`]
   ];
