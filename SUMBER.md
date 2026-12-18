@@ -43,7 +43,7 @@ menjanjikan kelulusan. Selalu cocokkan dengan pengumuman resmi instansi.
 
 ## Formasi Fikri — Pengawas Benih Tanaman Terampil, Kementerian Pertanian
 - PermenPANRB 23/2024 — Jabatan Fungsional di Bidang Pertanian (tugas,
-  jenjang, kualifikasi PBT; Terampil = D-III).
+  jenjang dan kualifikasi PBT).
 - Pengumuman Kementerian Pertanian B-3728/KP.110/A2/11/2026 (28 Nov 2026)
   — seleksi CPNS Kementan, SKD 40% / SKB 60%, SKB CAT + non-CAT.
 - UU 22/2019 — Sistem Budi Daya Pertanian Berkelanjutan.
