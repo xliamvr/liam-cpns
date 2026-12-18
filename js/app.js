@@ -626,6 +626,8 @@
         <h3 style="margin-top:0">CAT SKD penuh</h3>
         <p class="small muted">110 soal (TWK 30 · TIU 35 · TKP 45) · 100 menit · skor maks 550 · ambang TWK 65, TIU 80, TKP 166.</p>
         <button class="btn" id="catFull">Mulai CAT SKD penuh</button>
+        <p class="small muted" style="margin:12px 0 6px">Tryout bimbel sering memakai 90 menit untuk 110 soal yang sama — lebih ketat dari ujian resmi. Mode ini melatih kecepatan ekstra; kalau lolos ambang di 90 menit, 100 menit resmi terasa longgar.</p>
+        <button class="btn secondary" id="catTO">Mulai TO ketat 90 menit</button>
       </div>
       <div class="grid">
         <div class="card"><h3 style="margin-top:0">CAT SKD mini</h3>
@@ -648,7 +650,10 @@
       startSession("cat-skd", [...pickQuestions("TWK", 30), ...pickQuestions("TIU", 35), ...pickQuestions("TKP", 45)], 100, "CAT SKD penuh");
     document.getElementById("catMini").onclick = () =>
       startSession("cat-mini", [...pickQuestions("TWK", 10), ...pickQuestions("TIU", 10), ...pickQuestions("TKP", 10)], 27, "CAT SKD mini");
-    document.getElementById("catSkb").onclick = () =>
+    document.getElementById("catTO").onclick = () =>
+      startSession("cat-skd", [...pickQuestions("TWK", 30), ...pickQuestions("TIU", 35), ...pickQuestions("TKP", 45)], 90, "TO SKD ketat 90 menit");
+    const catSkbBtn = document.getElementById("catSkb");
+    if (catSkbBtn) catSkbBtn.onclick = () =>
       startSession("cat-skb", pickQuestions("SKB", 30), 27, "CAT SKB " + profile().formasi);
   }
 
