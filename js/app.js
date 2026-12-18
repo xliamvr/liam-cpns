@@ -3,8 +3,41 @@
    Semua progres tersimpan lokal di perangkat (localStorage). */
 (function () {
   "use strict";
-  const Q = window.CPNS_QUESTIONS || [];
-  const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+  const ING = window.CPNS_INGEST;
+  const SUMBER_BAWAAN = { berkas: "bank-bawaan", asal: "Bank orisinal Liam CPNS sesuai kisi-kisi resmi", tautan: "", label: "Bank orisinal Liam CPNS" };
+  const baseQ = (window.CPNS_QUESTIONS || []).map(q => ({ ...q, sumber: q.sumber || SUMBER_BAWAAN, kualitas: q.kualitas || [] }));
+  let Q = [...baseQ];
+  let byId = Object.fromEntries(Q.map(q => [q.id, q]));
+  const LS_IMPORT = "liamCpnsImportV1";
+  let importStore = loadImport();
+  let repoBank = { soal: [], materi: [] };
+  function loadImport() {
+    try { const d = JSON.parse(localStorage.getItem(LS_IMPORT)); if (d && Array.isArray(d.soal)) return d; } catch (e) {}
+    return { soal: [], materi: [], laporan: [] };
+  }
+  function saveImport() { try { localStorage.setItem(LS_IMPORT, JSON.stringify(importStore)); } catch (e) {} }
+  function toAppQ(std) {
+    return { id: std.id_soal, cat: std.kategori, topic: std.topik, q: std.pertanyaan, opts: std.opsi,
+      ans: std.jawaban_benar, scores: std.skor_tkp, exp: std.pembahasan || "Pembahasan belum tersedia dari sumbernya.",
+      sumber: std.sumber, kualitas: std.kualitas || [], kesulitan: std.tingkat_kesulitan };
+  }
+  function rebuildBank() {
+    const seen = new Set(baseQ.map(q => ING.norm(q.q)));
+    const extra = [];
+    for (const std of [...repoBank.soal, ...importStore.soal]) {
+      const k = ING.norm(std.pertanyaan);
+      if (!k || seen.has(k)) continue;
+      seen.add(k); extra.push(toAppQ(std));
+    }
+    Q = [...baseQ, ...extra];
+    byId = Object.fromEntries(Q.map(q => [q.id, q]));
+  }
+  function sumberHtml(q) {
+    const sm = q.sumber || SUMBER_BAWAAN;
+    const tautan = sm.tautan ? ` · <a href="${esc(sm.tautan)}" target="_blank" rel="noopener">referensi</a>` : "";
+    const tanda = q.kualitas && q.kualitas.length ? ` · <span class="chip warn">${esc(q.kualitas.join(", "))}</span>` : "";
+    return `<p class="small muted" style="margin:8px 0 0">Sumber: <strong>${esc(sm.label)}</strong>${sm.berkas && sm.berkas !== sm.label ? ` (${esc(sm.berkas)})` : ""}${tautan}${tanda}</p>`;
+  }
   const $app = document.getElementById("app");
   const LS = "liamCpnsV1", LS_SESSION = "liamCpnsSessionV1", LS_THEME = "liamCpnsTheme";
   const APP_VERSION = "v1.0.0";
@@ -82,7 +115,7 @@
     document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
     requestAnimationFrame(moveDockRing);
     stopTimer();
-    ({ home: renderHome, materi: renderMateri, latihan: renderLatihan, cat: renderCat, progres: renderProgres, jadwal: renderJadwal }[v] || renderHome)();
+    ({ home: renderHome, materi: renderMateri, latihan: renderLatihan, cat: renderCat, progres: renderProgres, jadwal: renderJadwal, ingesti: renderIngesti }[v] || renderHome)();
     window.scrollTo({ top: 0 });
   }
 
@@ -146,7 +179,7 @@
       </div>
       <div class="bar"><i style="width:${pct(session.idx + 1, session.items.length)}%"></i></div>
       <div class="qcard">
-        <span class="chip">${esc(CAT_LABEL[q.cat])}</span> <span class="chip warn">${esc(q.topic)}</span>
+        <span class="chip">${esc(CAT_LABEL[q.cat])}</span> <span class="chip warn">${esc(q.topic)}</span>${sumberHtml(q)}
         <div class="qtext">${esc(q.q)}</div>
         ${!item.revealed ? `
           <p class="muted">Active recall: jawab dulu dalam hati (atau ucapkan), baru tampilkan pilihan. Cara ini jauh lebih melekat daripada langsung membaca opsi.</p>
@@ -210,7 +243,7 @@
       head = score === 5 ? "Benar (5 poin)." : `Kurang tepat. Jawaban benar: ${esc(q.opts[q.ans])}`;
     }
     return `<div class="feedback ${cls}"><strong>${head}</strong><p style="margin:6px 0 0">${esc(q.exp)}</p>
-      <p class="small muted" style="margin:8px 0 0">${score >= 4 ? "Soal ini akan diulang beberapa hari lagi agar makin melekat." : "Soal ini masuk antrean ulangan besok (spaced repetition)."}</p></div>`;
+      ${sumberHtml(q)}<p class="small muted" style="margin:8px 0 0">${score >= 4 ? "Soal ini akan diulang beberapa hari lagi agar makin melekat." : "Soal ini masuk antrean ulangan besok (spaced repetition)."}</p></div>`;
   }
   function startTimer() {
     stopTimer();
@@ -278,7 +311,7 @@
           <div class="body"><p><strong>${esc(q.q)}</strong></p>
           <p class="small">Jawabanmu: ${chosen === null ? "<em>kosong</em>" : esc(q.opts[chosen])}<br>
           ${q.cat === "TKP" ? `Pilihan terbaik: ${esc(q.opts[q.ans])}` : `Jawaban benar: ${esc(q.opts[q.ans])}`}</p>
-          <p>${esc(q.exp)}</p></div></details>`;
+          <p>${esc(q.exp)}</p>${sumberHtml(q)}</div></details>`;
       }).join("")}`;
     const rw = document.getElementById("retryWrong");
     if (rw) rw.onclick = () => startSession("ulangan", shuffle(wrongIds.map(id => byId[id])), null, "Ulangan soal belum tepat");
@@ -334,7 +367,7 @@
         <div class="card"><div class="num">${t.acc}%</div><div class="lbl">Capaian skor rata-rata semua latihan</div></div>
         <div class="card"><div class="num">${Math.floor(state.studySeconds / 60)} mnt</div><div class="lbl">Total waktu latihan &amp; simulasi</div></div>
         <div class="card"><div class="num">${lastSkd ? lastSkd.total : "—"}</div><div class="lbl">Skor CAT SKD penuh terakhir ${lastSkd ? "/ 550" : "(belum pernah)"}</div></div>
-        <div class="card"><div class="num">${Q.length}</div><div class="lbl">Bank soal orisinal + pembahasan</div></div>
+        <div class="card"><div class="num">${Q.length}</div><div class="lbl">Bank soal + pembahasan, semua bersumber</div></div>
       </div>
 
       <h2>Sistem belajarnya</h2>
@@ -528,7 +561,12 @@
       ${MATERI.map(([title, body], i) => `<details class="card" style="margin:12px 0" ${i === 0 ? "open" : ""}>
         <summary>${esc(title)}</summary><div class="body">${body}
         ${i < 4 ? `<div class="btn-row"><button class="btn secondary" data-train="${["TWK", "TIU", "TKP", "SKB"][i]}">Latihan ${["TWK", "TIU", "TKP", "SKB"][i]} sekarang</button></div>` : ""}
-        </div></details>`).join("")}`;
+        </div></details>`).join("")}
+      ${(() => { const imp = [...repoBank.materi, ...importStore.materi]; return imp.length ? `<h2>Materi dari berkasmu</h2>` + imp.map(m =>
+        `<details class="card" style="margin:12px 0"><summary>${esc(m.judul)}</summary><div class="body">
+         <p style="white-space:pre-wrap">${esc(m.isi.slice(0, 6000))}</p>
+         <p class="small muted">Sumber: <strong>${esc((m.sumber || {}).label || "-")}</strong>${(m.sumber || {}).berkas ? ` (${esc(m.sumber.berkas)})` : ""}</p>
+         </div></details>`).join("") : ""; })()}`;
     $app.querySelectorAll("[data-train]").forEach(b => b.onclick = () =>
       startSession("latihan", pickQuestions(b.dataset.train, 10), null, `Latihan ${b.dataset.train}`));
   }
@@ -681,9 +719,228 @@
     };
   }
 
+  /* ---------- ingesti berkas sumber milik owner ---------- */
+  const CDN = {
+    pdf: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+    docx: "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js",
+    xlsx: "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+    zip: "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+    ocr: "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+  };
+  const loadedLibs = {};
+  function loadLib(key) {
+    if (!loadedLibs[key]) loadedLibs[key] = new Promise((res, rej) => {
+      const el = document.createElement("script");
+      el.src = CDN[key]; el.onload = res;
+      el.onerror = () => rej(new Error("Gagal memuat pustaka " + key + " (perlu internet untuk format ini)."));
+      document.head.appendChild(el);
+    });
+    return loadedLibs[key];
+  }
+  const extOf = name => (name.split(".").pop() || "").toLowerCase();
+
+  async function extractHasil(file, meta) {
+    const ext = extOf(file.name);
+    const m = { ...meta, berkas: meta.berkas || file.name, label: meta.label || file.name };
+    if (["txt", "md", "markdown", "text"].includes(ext))
+      return ING.parseText(await file.text(), m);
+    if (["csv", "tsv"].includes(ext))
+      return ING.parseCsv(await file.text(), m);
+    if (ext === "json")
+      return ING.parseJson(await file.text(), m);
+    if (["html", "htm"].includes(ext)) {
+      const doc = new DOMParser().parseFromString(await file.text(), "text/html");
+      return ING.parseText(doc.body ? doc.body.innerText : "", m);
+    }
+    if (ext === "pdf") {
+      await loadLib("pdf");
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      let text = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const tc = await page.getTextContent();
+        text += tc.items.map(it => it.str).join("\n") + "\n";
+      }
+      return ING.parseText(text, m);
+    }
+    if (ext === "docx") {
+      await loadLib("docx");
+      const out = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+      return ING.parseText(out.value, m);
+    }
+    if (["xlsx", "xls"].includes(ext)) {
+      await loadLib("xlsx");
+      const wb = window.XLSX.read(await file.arrayBuffer());
+      const agg = { soal: [], karantina: [], materi: [] };
+      for (const name of wb.SheetNames) {
+        const csv = window.XLSX.utils.sheet_to_csv(wb.Sheets[name]);
+        const r = /pertanyaan|soal/i.test(csv.split("\n")[0]) ? ING.parseCsv(csv, m) : ING.parseText(csv.replace(/,/g, " "), m);
+        agg.soal.push(...r.soal); agg.karantina.push(...r.karantina); agg.materi.push(...r.materi);
+      }
+      return agg;
+    }
+    if (ext === "zip") {
+      await loadLib("zip");
+      const zip = await window.JSZip.loadAsync(await file.arrayBuffer());
+      const agg = { soal: [], karantina: [], materi: [] };
+      const entries = Object.values(zip.files).filter(f => !f.dir).slice(0, 60);
+      for (const entry of entries) {
+        const blob = await entry.async("blob");
+        const inner = new File([blob], entry.name.split("/").pop());
+        try {
+          const r = await extractHasil(inner, { ...meta, berkas: file.name + "/" + entry.name, label: meta.label || file.name });
+          agg.soal.push(...r.soal); agg.karantina.push(...r.karantina); agg.materi.push(...r.materi);
+        } catch (e) { /* berkas tak dikenal di dalam arsip dilewati */ }
+      }
+      return agg;
+    }
+    if (["png", "jpg", "jpeg", "webp"].includes(ext)) {
+      toast("OCR gambar berjalan, ini bisa memakan waktu…");
+      await loadLib("ocr");
+      const out = await window.Tesseract.recognize(file, "ind+eng");
+      return ING.parseText(out.data.text, m);
+    }
+    throw new Error("Format ." + ext + " belum didukung. Kirim ke Hephaestus untuk diproses dari sisi teknis.");
+  }
+
+  async function processFiles(files, meta, statusEl) {
+    const laporanBaru = [];
+    for (const file of files) {
+      statusEl.textContent = "Memproses " + file.name + " …";
+      try {
+        const hasil = await extractHasil(file, meta);
+        const gabung = ING.mergeBank(Q.map(q => ({ pertanyaan: q.q })), hasil.soal);
+        importStore.soal.push(...gabung.masuk);
+        const materiKeys = new Set(importStore.materi.map(x => ING.norm(x.judul + x.isi.slice(0, 200))));
+        for (const mt of hasil.materi || [])
+          if (!materiKeys.has(ING.norm(mt.judul + mt.isi.slice(0, 200)))) importStore.materi.push(mt);
+        const lap = ING.laporan(file.name, hasil, gabung);
+        importStore.laporan.unshift(lap);
+        laporanBaru.push(lap);
+        rebuildBank();
+      } catch (e) {
+        const lap = { berkas: file.name, tanggal: new Date().toISOString(), masuk: 0, perKategori: {},
+          duplikat: 0, karantina: 0, materi: 0, catatanKualitas: ["GAGAL: " + e.message] };
+        importStore.laporan.unshift(lap);
+        laporanBaru.push(lap);
+      }
+    }
+    importStore.laporan = importStore.laporan.slice(0, 30);
+    saveImport(); rebuildBank();
+    return laporanBaru;
+  }
+
+  function renderIngesti() {
+    const perKat = {};
+    Q.forEach(q => { perKat[q.cat] = (perKat[q.cat] || 0) + 1; });
+    const sumberImpor = {};
+    importStore.soal.forEach(q => { const b = q.sumber.berkas; sumberImpor[b] = (sumberImpor[b] || 0) + 1; });
+    $app.innerHTML = `
+      <span class="chip">Modul ingesti</span><h1>Tambah materi dari berkasmu</h1>
+      <p class="muted">Unggah berkas materi milikmu sendiri — soal, kunci, pembahasan, dan materinya diekstrak, distandardisasi, dicek duplikatnya, lalu masuk bank soal <strong>dengan sumbernya selalu tampil</strong> di tiap soal. Atau kirim berkasnya ke Hephaestus di chat: diproses dari sisi teknis, di-push ke repo, dan web ini mengambilnya otomatis.</p>
+      <div class="grid">
+        <div class="card"><div class="num">${Q.length}</div><div class="lbl">Total bank soal (${Object.entries(perKat).map(([k, v]) => k + " " + v).join(" · ")})</div></div>
+        <div class="card"><div class="num">${importStore.soal.length + repoBank.soal.length}</div><div class="lbl">Soal hasil ingesti berkasmu</div></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Unggah berkas</h3>
+        <p class="small muted">Format: TXT, MD, CSV, JSON, HTML, PDF, DOCX, XLSX, ZIP, dan gambar (OCR). PDF/DOCX/XLSX/ZIP/OCR butuh internet saat pertama kali dipakai.</p>
+        <label class="field">Kategori bawaan (bila berkas tidak menyebutnya)
+          <select id="ingKat">
+            <option value="">Otomatis dari isi berkas</option>
+            <option value="TWK">TWK</option><option value="TIU">TIU</option>
+            <option value="TKP">TKP</option><option value="SKB">SKB</option>
+          </select></label>
+        <label class="field">Label sumber (asal materi, tampil di tiap soal)
+          <input id="ingLabel" type="text" placeholder="cth. Modul bimbel milikku / arsip pribadi"></label>
+        <label class="field">Tautan referensi resmi (opsional)
+          <input id="ingTautan" type="url" placeholder="https://…"></label>
+        <input type="file" id="ingFiles" multiple
+          accept=".txt,.md,.csv,.tsv,.json,.html,.htm,.pdf,.docx,.xlsx,.xls,.zip,.png,.jpg,.jpeg,.webp" hidden>
+        <div class="btn-row"><button class="btn" id="ingPick"><svg><use href="#i-upload"/></svg> Pilih berkas &amp; proses</button></div>
+        <p class="small muted" id="ingStatus"></p>
+        <details><summary class="small">Contoh format teks yang paling rapi terbaca</summary>
+        <pre class="small" style="white-space:pre-wrap">TWK
+1. Pertanyaan soal di sini?
+A. Pilihan pertama
+B. Pilihan kedua
+C. Pilihan ketiga
+D. Pilihan keempat
+E. Pilihan kelima
+Kunci: B
+Pembahasan: Alasan jawaban benar.</pre>
+        <p class="small muted">CSV juga bisa: kolom kategori, pertanyaan, opsi_a…opsi_e, kunci, pembahasan, sumber. Soal tanpa kunci atau opsi tidak lengkap masuk karantina dan dilaporkan, tidak ikut latihan.</p></details>
+      </div>
+      ${importStore.laporan.length ? `<h2>Laporan ingesti terakhir</h2>` + importStore.laporan.slice(0, 5).map(l => `
+        <div class="card" style="margin:10px 0">
+          <strong>${esc(l.berkas)}</strong>
+          <div class="small muted">${new Date(l.tanggal).toLocaleString("id-ID")}</div>
+          <p class="small" style="margin:8px 0">Masuk <strong>${l.masuk} soal</strong>${Object.keys(l.perKategori).length ? " (" + Object.entries(l.perKategori).map(([k, v]) => k + " " + v).join(", ") + ")" : ""}
+          · duplikat dilewati ${l.duplikat} · karantina ${l.karantina} · materi ${l.materi}</p>
+          ${l.catatanKualitas.length ? `<details><summary class="small">Catatan kualitas (${l.catatanKualitas.length})</summary>
+            <ul class="small">${l.catatanKualitas.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : `<p class="small muted">Tidak ada catatan kualitas.</p>`}
+        </div>`).join("") : ""}
+      ${Object.keys(sumberImpor).length ? `<h2>Soal impor di perangkat ini</h2><div class="card">` +
+        Object.entries(sumberImpor).map(([berkas, n]) => `
+          <div class="rowline" style="padding:6px 0;border-bottom:1px solid var(--line)">
+            <span>${esc(berkas)} <span class="small muted">· ${n} soal</span></span>
+            <button class="btn ghost" data-hapus-sumber="${esc(berkas)}">Hapus</button></div>`).join("") + `
+        <div class="btn-row"><button class="btn secondary" id="ingExport">Ekspor bank impor (JSON standar)</button></div>
+        <p class="small muted">Ekspor ini bisa kamu kirim ke Hephaestus untuk dimasukkan permanen ke repo, supaya soal yang sama muncul di semua perangkatmu.</p></div>` : ""}
+      <p class="small muted" style="text-align:center">Liam CPNS ${APP_VERSION} · xliamvr · Olympus Forge</p>`;
+
+    const fileInput = document.getElementById("ingFiles");
+    document.getElementById("ingPick").onclick = () => fileInput.click();
+    fileInput.onchange = async () => {
+      const files = [...fileInput.files];
+      if (!files.length) return;
+      const meta = {
+        kategori: document.getElementById("ingKat").value || undefined,
+        label: document.getElementById("ingLabel").value.trim() || undefined,
+        tautan: document.getElementById("ingTautan").value.trim() || undefined,
+        asal: "Berkas milik owner (Liam)"
+      };
+      const status = document.getElementById("ingStatus");
+      const laps = await processFiles(files, meta, status);
+      const total = laps.reduce((a, l) => a + l.masuk, 0);
+      toast(total ? total + " soal baru masuk bank dengan sumbernya." : "Tidak ada soal baru yang masuk. Lihat laporan di bawah.");
+      renderIngesti();
+    };
+    $app.querySelectorAll("[data-hapus-sumber]").forEach(b => b.onclick = () => {
+      const berkas = b.dataset.hapusSumber;
+      if (!confirm("Hapus semua soal impor dari " + berkas + " di perangkat ini?")) return;
+      importStore.soal = importStore.soal.filter(q => q.sumber.berkas !== berkas);
+      importStore.materi = importStore.materi.filter(m => (m.sumber || {}).berkas !== berkas);
+      saveImport(); rebuildBank(); renderIngesti();
+    });
+    const exp = document.getElementById("ingExport");
+    if (exp) exp.onclick = () => {
+      const blob = new Blob([JSON.stringify({ soal: importStore.soal, materi: importStore.materi }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = "liam-cpns-bank-impor.json"; a.click();
+      URL.revokeObjectURL(a.href);
+    };
+  }
+
   /* ---------- init ---------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+  rebuildBank();
   go("home");
+  /* bank tambahan dari repo: hasil ingesti yang di-push Hephaestus */
+  if (location.protocol.startsWith("http")) {
+    fetch("data/bank-tambahan.json", { cache: "no-cache" })
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!data) return;
+        const hasil = ING.parseJson(data, { berkas: "data/bank-tambahan.json", label: "Bank tambahan repo" });
+        repoBank = { soal: hasil.soal, materi: hasil.materi };
+        rebuildBank();
+        if (view === "home" || view === "ingesti") go(view);
+      })
+      .catch(() => {});
+  }
 })();

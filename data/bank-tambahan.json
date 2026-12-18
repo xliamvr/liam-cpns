@@ -1,0 +1,5 @@
+{
+  "keterangan": "Bank soal tambahan hasil ingesti berkas milik owner. Diisi lewat tools/ingest.py lalu di-push; web memuatnya otomatis. Setiap soal wajib membawa sumber.",
+  "soal": [],
+  "materi": []
+}

@@ -39,6 +39,13 @@ terbaru tanpa install ulang. Service worker memakai strategi network-first
 Progres belajar tersimpan di localStorage perangkat dan tidak terhapus
 oleh pembaruan; ekspor JSON berkala tetap disarankan sebagai cadangan.
 
+## Ingesti berkas materi
+
+Tab **Ingesti** di web dan `tools/ingest.py` mengubah berkas materi milik
+owner (TXT/MD/CSV/JSON/HTML/PDF/DOCX/XLSX/ZIP/OCR gambar) menjadi bank soal
+standar dengan atribusi sumber wajib, deduplikasi, karantina soal rusak, dan
+laporan kualitas. Detail: [INGESTI.md](INGESTI.md).
+
 ## Deploy
 
 - **GitHub Pages**: buat repo baru, unggah seluruh isi folder ini, aktifkan Pages dari branch utama. Tidak ada proses build.

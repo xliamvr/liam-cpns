@@ -196,3 +196,6 @@ label.field select,label.field input{
 .btn{box-shadow:0 8px 22px -8px var(--glow)}
 .opt{backdrop-filter:blur(10px)}
 .timer{box-shadow:0 0 16px var(--glow)}
+
+.dock-btn{min-width:50px;padding:6px 4px;font-size:10.5px}
+pre{background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto}
