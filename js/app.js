@@ -477,6 +477,12 @@
           <div class="btn-row"><button class="btn" id="resumeBtn">Lanjutkan sesi</button><button class="btn ghost" id="dropBtn">Buang sesi</button></div></div>` : ""}
       </section>
       ${switcher}
+      ${sharedImport.soal.length ? "" : `<div class="card" style="margin:12px 0">
+        <h3 style="margin-top:0">Bank soal tambahan belum aktif di HP ini</h3>
+        <p class="small muted" style="margin:6px 0">Satu ketuk saja: pilih file bank yang dikirim Liam, sisanya otomatis. Setelah aktif, 3.656 soal SKD tambahan muncul di profil Ilham dan Fikri.</p>
+        <input type="file" id="bankFile" accept=".json" hidden>
+        <div class="btn-row"><button class="btn" id="bankPick"><svg><use href="#i-upload"/></svg> Aktifkan bank soal tambahan</button></div>
+        <p class="small muted" id="bankStatus"></p></div>`}
 
       <h2>Peta perangmu</h2>
       <div class="card" style="padding:6px 16px"><table>
@@ -510,6 +516,20 @@
       </div>
       <p class="small muted" style="text-align:center;margin-top:18px">Liam CPNS ${APP_VERSION} · xliamvr · Olympus Forge<br>Soal latihan orisinal sesuai kisi-kisi, bukan soal resmi BKN.</p>`;
     $app.querySelectorAll("[data-switch-home]").forEach(b => b.onclick = () => switchProfile(b.dataset.switchHome));
+    const bankPick = document.getElementById("bankPick");
+    if (bankPick) {
+      const bankFile = document.getElementById("bankFile");
+      bankPick.onclick = () => bankFile.click();
+      bankFile.onchange = async () => {
+        const files = [...bankFile.files]; if (!files.length) return;
+        const status = document.getElementById("bankStatus");
+        status.textContent = "Memproses, tunggu sebentar…";
+        const laps = await processFiles(files, { label: "JadiASN", asal: "Bank bersama Ilham & Fikri", pemilik: "bersama" }, status);
+        const total = laps.reduce((a, l) => a + l.masuk, 0);
+        toast(total ? total + " soal tambahan aktif di kedua profil." : "File tidak terbaca. Pastikan file bank dari Liam.");
+        renderHome();
+      };
+    }
     document.getElementById("ctaDue").onclick = () => due ? startUlangan() : startCampuran(20);
     document.getElementById("ctaCat").onclick = () => go("cat");
     document.getElementById("toJadwal").onclick = () => go("jadwal");
