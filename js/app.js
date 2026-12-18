@@ -56,7 +56,45 @@
     try { const d = JSON.parse(localStorage.getItem(LS_IMPORT)); if (d && Array.isArray(d.soal)) return d; } catch (e) {}
     return { soal: [], materi: [], laporan: [] };
   }
-  function saveImport() { try { localStorage.setItem(LS_IMPORT, JSON.stringify(importStore)); } catch (e) {} }
+  /* bank impor besar (ribuan soal) disimpan di IndexedDB; localStorage hanya cadangan kecil */
+  function idb() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open("liamCpnsDB", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("kv");
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function idbGet(key) {
+    const db = await idb();
+    return new Promise((res, rej) => {
+      const rq = db.transaction("kv").objectStore("kv").get(key);
+      rq.onsuccess = () => res(rq.result || null);
+      rq.onerror = () => rej(rq.error);
+    });
+  }
+  async function idbSet(key, val) {
+    const db = await idb();
+    return new Promise((res, rej) => {
+      const rq = db.transaction("kv", "readwrite").objectStore("kv").put(val, key);
+      rq.onsuccess = () => res();
+      rq.onerror = () => rej(rq.error);
+    });
+  }
+  function saveImport() {
+    idbSet(LS_IMPORT, importStore).catch(() => {
+      try { localStorage.setItem(LS_IMPORT, JSON.stringify(importStore)); }
+      catch (e) { toast("Penyimpanan perangkat penuh; bank impor tidak tersimpan."); }
+    });
+  }
+  async function loadImportAsync() {
+    try {
+      const d = await idbGet(LS_IMPORT);
+      if (d && Array.isArray(d.soal)) { importStore = d; rebuildBank(); if (view === "home" || view === "ingesti") go(view); return; }
+    } catch (e) {}
+    const lama = loadImport();
+    if (lama.soal.length) { importStore = lama; saveImport(); rebuildBank(); if (view === "home" || view === "ingesti") go(view); }
+  }
   function toAppQ(std) {
     return { id: std.id_soal, cat: std.kategori, topic: std.topik, q: std.pertanyaan, opts: std.opsi,
       ans: std.jawaban_benar, scores: std.skor_tkp, exp: std.pembahasan || "Pembahasan belum tersedia dari sumbernya.",
@@ -1014,7 +1052,7 @@ Pembahasan: Alasan jawaban benar.</pre>
     save(); saveImport(); saveSession();
     profiles.active = id; saveProfiles(); refreshKeys();
     state = load(); importStore = loadImport(); session = null;
-    rebuildBank(); updateProfileBtn();
+    rebuildBank(); updateProfileBtn(); loadImportAsync();
     toast("Profil aktif: " + profile().nama + ". Data terpisah dari pengguna lain.");
     go("home");
   }
@@ -1070,6 +1108,7 @@ Pembahasan: Alasan jawaban benar.</pre>
   updateProfileBtn();
   rebuildBank();
   go("home");
+  loadImportAsync();
   /* bank tambahan dari repo: hasil ingesti yang di-push Hephaestus */
   if (location.protocol.startsWith("http")) {
     fetch("data/bank-tambahan.json", { cache: "no-cache" })
