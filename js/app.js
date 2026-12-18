@@ -8,7 +8,44 @@
   const baseQ = (window.CPNS_QUESTIONS || []).map(q => ({ ...q, sumber: q.sumber || SUMBER_BAWAAN, kualitas: q.kualitas || [] }));
   let Q = [...baseQ];
   let byId = Object.fromEntries(Q.map(q => [q.id, q]));
-  const LS_IMPORT = "liamCpnsImportV1";
+
+  /* ---------- multi-pengguna: data tiap orang terpisah penuh ----------
+     SKD (TWK/TIU/TKP) sama untuk semua formasi. SKB, soal impor, materi,
+     progres, dan jadwal dipisah per profil. Profil Liam memakai bank SKB
+     Pengadministrasi Perkantoran Kementerian Hukum; profil lain mulai dari
+     SKD saja sampai materi formasinya diingesti. */
+  const LS_PROFILES = "liamCpnsProfilesV1";
+  const PROFILE_BAWAAN = [
+    { id: "liam", nama: "Liam", instansi: "Kementerian Hukum", formasi: "Pengadministrasi Perkantoran", skbBawaan: true },
+    { id: "fikri", nama: "Fikri", instansi: "Belum ditentukan", formasi: "Belum ditentukan", skbBawaan: false }
+  ];
+  let profiles = loadProfiles();
+  function loadProfiles() {
+    try {
+      const d = JSON.parse(localStorage.getItem(LS_PROFILES));
+      if (d && Array.isArray(d.list) && d.list.length) return d;
+    } catch (e) {}
+    /* migrasi data lama (sebelum multi-pengguna) menjadi milik profil Liam */
+    try {
+      for (const [lama, baru] of [["liamCpnsV1", "liamCpnsV1:liam"],
+                                  ["liamCpnsSessionV1", "liamCpnsSessionV1:liam"],
+                                  ["liamCpnsImportV1", "liamCpnsImportV1:liam"]]) {
+        const v = localStorage.getItem(lama);
+        if (v && !localStorage.getItem(baru)) localStorage.setItem(baru, v);
+      }
+    } catch (e) {}
+    return { active: "liam", list: PROFILE_BAWAAN };
+  }
+  function saveProfiles() { try { localStorage.setItem(LS_PROFILES, JSON.stringify(profiles)); } catch (e) {} }
+  function profile() { return profiles.list.find(x => x.id === profiles.active) || profiles.list[0]; }
+  let LS = "liamCpnsV1:" + profile().id;
+  let LS_SESSION = "liamCpnsSessionV1:" + profile().id;
+  let LS_IMPORT = "liamCpnsImportV1:" + profile().id;
+  function refreshKeys() {
+    LS = "liamCpnsV1:" + profile().id;
+    LS_SESSION = "liamCpnsSessionV1:" + profile().id;
+    LS_IMPORT = "liamCpnsImportV1:" + profile().id;
+  }
   let importStore = loadImport();
   let repoBank = { soal: [], materi: [] };
   function loadImport() {
@@ -21,15 +58,24 @@
       ans: std.jawaban_benar, scores: std.skor_tkp, exp: std.pembahasan || "Pembahasan belum tersedia dari sumbernya.",
       sumber: std.sumber, kualitas: std.kualitas || [], kesulitan: std.tingkat_kesulitan };
   }
+  function baseUntukProfil() {
+    /* bank SKB bawaan adalah milik formasi Liam; profil lain tidak memakainya */
+    return profile().skbBawaan ? baseQ : baseQ.filter(q => q.cat !== "SKB");
+  }
+  function milikProfil(std) {
+    const pemilik = std.pemilik || "bersama";
+    return pemilik === "bersama" || pemilik === profile().id;
+  }
   function rebuildBank() {
-    const seen = new Set(baseQ.map(q => ING.norm(q.q)));
+    const base = baseUntukProfil();
+    const seen = new Set(base.map(q => ING.norm(q.q)));
     const extra = [];
-    for (const std of [...repoBank.soal, ...importStore.soal]) {
+    for (const std of [...repoBank.soal.filter(milikProfil), ...importStore.soal]) {
       const k = ING.norm(std.pertanyaan);
       if (!k || seen.has(k)) continue;
       seen.add(k); extra.push(toAppQ(std));
     }
-    Q = [...baseQ, ...extra];
+    Q = [...base, ...extra];
     byId = Object.fromEntries(Q.map(q => [q.id, q]));
   }
   function sumberHtml(q) {
@@ -39,10 +85,10 @@
     return `<p class="small muted" style="margin:8px 0 0">Sumber: <strong>${esc(sm.label)}</strong>${sm.berkas && sm.berkas !== sm.label ? ` (${esc(sm.berkas)})` : ""}${tautan}${tanda}</p>`;
   }
   const $app = document.getElementById("app");
-  const LS = "liamCpnsV1", LS_SESSION = "liamCpnsSessionV1", LS_THEME = "liamCpnsTheme";
+  const LS_THEME = "liamCpnsTheme";
   const APP_VERSION = "v1.0.0";
   const PASS = { TWK: 65, TIU: 80, TKP: 166 };
-  const CAT_LABEL = { TWK: "TWK · Wawasan Kebangsaan", TIU: "TIU · Intelegensia Umum", TKP: "TKP · Karakteristik Pribadi", SKB: "SKB · Perkantoran" };
+  const CAT_LABEL = { TWK: "TWK · Wawasan Kebangsaan", TIU: "TIU · Intelegensia Umum", TKP: "TKP · Karakteristik Pribadi", SKB: "SKB · Substansi Jabatan" };
 
   const todayStr = (d = new Date()) => d.toISOString().slice(0, 10);
   const addDays = (dateStr, days) => { const d = new Date(dateStr + "T12:00:00"); d.setDate(d.getDate() + days); return todayStr(d); };
@@ -54,7 +100,7 @@
   let state = load();
   function defaultState() {
     return {
-      settings: { instansi: "Kemenkum", target: "2027-02-02", minutes: 60, recall: true },
+      settings: { instansi: profile().instansi, target: "2027-02-02", minutes: 60, recall: true },
       stats: {}, sessions: [], studySeconds: 0, activeDays: [], checks: {}
     };
   }
@@ -115,7 +161,7 @@
     document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
     requestAnimationFrame(moveDockRing);
     stopTimer();
-    ({ home: renderHome, materi: renderMateri, latihan: renderLatihan, cat: renderCat, progres: renderProgres, jadwal: renderJadwal, ingesti: renderIngesti }[v] || renderHome)();
+    ({ home: renderHome, materi: renderMateri, latihan: renderLatihan, cat: renderCat, progres: renderProgres, jadwal: renderJadwal, ingesti: renderIngesti, profil: renderProfil }[v] || renderHome)();
     window.scrollTo({ top: 0 });
   }
 
@@ -336,8 +382,11 @@
       <section class="hero">
         <div class="hero-art" aria-hidden="true">${templeSvg()}</div>
         <div class="kicker">Olympus Forge · xliamvr</div>
-        <h1>Halo, Liam. Jalurmu sudah terkunci: Pengadministrasi Perkantoran, Kementerian Hukum.</h1>
-        <p>Pendaftaranmu tercatat 18 Desember 2026 (kebutuhan Umum). Sekarang tugas kita satu: membuat SKD Februari nanti bukan sekadar lolos ambang, tetapi masuk peringkat terbaik maksimal 3 kali formasi agar lanjut ke SKB.</p>
+        ${profile().id === "liam"
+          ? `<h1>Halo, Liam. Jalurmu sudah terkunci: Pengadministrasi Perkantoran, Kementerian Hukum.</h1>
+             <p>Pendaftaranmu tercatat 18 Desember 2026 (kebutuhan Umum). Sekarang tugas kita satu: membuat SKD Februari nanti bukan sekadar lolos ambang, tetapi masuk peringkat terbaik maksimal 3 kali formasi agar lanjut ke SKB.</p>`
+          : `<h1>Halo, ${esc(profile().nama)}. ${profile().formasi === "Belum ditentukan" ? "Formasimu belum ditentukan — SKD-nya sama untuk semua formasi, jadi mulai dari sini dulu." : `Jalurmu: ${esc(profile().formasi)}, ${esc(profile().instansi)}.`}</h1>
+             <p>Progres, soal, dan materimu terpisah dari pengguna lain. ${profile().formasi === "Belum ditentukan" ? "Begitu formasimu jelas, lengkapi di tombol nama di atas, lalu kirim materi SKB-mu lewat tab Ingesti atau ke Liam." : "Target kita: SKD bukan sekadar lolos ambang, tetapi masuk peringkat terbaik maksimal 3 kali formasi agar lanjut ke SKB."}</p>`}
         <div class="countdown">
           <div><b>${days}</b><span>hari ke target SKD</span></div>
           <div><b>${due}</b><span>ulangan jatuh tempo</span></div>
@@ -465,9 +514,11 @@
         <div class="card"><h3 style="margin-top:0">CAT SKD mini</h3>
           <p class="small muted">30 soal (10 per subtes) · 27 menit. Untuk hari sibuk, menjaga ritme dan kecepatan.</p>
           <button class="btn secondary" id="catMini">Mulai CAT mini</button></div>
-        <div class="card"><h3 style="margin-top:0">CAT SKB perkantoran</h3>
-          <p class="small muted">Latihan 30 soal substansi jabatan · 27 menit, diskalakan dari format resmi Kementerian Hukum 100 soal · 90 menit.</p>
-          <button class="btn secondary" id="catSkb">Mulai CAT SKB</button></div>
+        <div class="card"><h3 style="margin-top:0">CAT SKB ${esc(profile().formasi === "Belum ditentukan" ? "substansi jabatan" : profile().formasi)}</h3>
+          ${Q.some(q => q.cat === "SKB")
+            ? `<p class="small muted">Latihan 30 soal substansi jabatan · 27 menit${profile().id === "liam" ? ", diskalakan dari format resmi Kementerian Hukum 100 soal · 90 menit" : ""}.</p>
+               <button class="btn secondary" id="catSkb">Mulai CAT SKB</button>`
+            : `<p class="small muted">Belum ada soal SKB untuk profil ini. SKB tiap formasi berbeda — kirim materi formasimu lewat tab Ingesti atau ke Liam, nanti soal SKB-mu masuk terpisah di sini.</p>`}</div>
       </div>
       <div class="card"><h3 style="margin-top:0">Strategi 100 menit</h3>
         <ul class="tight">
@@ -481,7 +532,7 @@
     document.getElementById("catMini").onclick = () =>
       startSession("cat-mini", [...pickQuestions("TWK", 10), ...pickQuestions("TIU", 10), ...pickQuestions("TKP", 10)], 27, "CAT SKD mini");
     document.getElementById("catSkb").onclick = () =>
-      startSession("cat-skb", pickQuestions("SKB", 30), 27, "CAT SKB perkantoran");
+      startSession("cat-skb", pickQuestions("SKB", 30), 27, "CAT SKB " + profile().formasi);
   }
 
   /* ---------- materi ---------- */
@@ -545,24 +596,42 @@
         <li><strong>Tidur cukup</strong> sebelum hari ujian dan pada malam setelah belajar berat: konsolidasi memori terjadi saat tidur.</li>
       </ul>
       <p>Ritme harian yang disarankan: ulangan jatuh tempo dulu, lalu materi singkat, lalu latihan, dan akhiri dengan membaca pembahasan soal yang salah. Satu CAT penuh per minggu, naik menjadi dua kali per minggu menjelang Februari.</p>`],
-    ["Sumber resmi", `
+    ["Sumber & atribusi", `
+      <p><strong>Aturan dan jadwal seleksi (resmi):</strong></p>
       <ul class="tight">
-        <li>KepmenPANRB Nomor 674 Tahun 2026 tentang mekanisme seleksi dan nilai ambang batas SKD (JDIH KemenPANRB).</li>
-        <li>Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026 tentang jadwal seleksi CPNS 2026.</li>
-        <li>Pengumuman CPNS Kementerian Hukum Nomor SEK.2-KP.02.01-326 (27 November 2026).</li>
-        <li>Portal SSCASN BKN untuk pendaftaran, kartu ujian, dan pengumuman resmi.</li>
-        <li>Peraturan ANRI 5/2021 (tata naskah dinas), UU 43/2009 (kearsipan), UU 25/2009 (pelayanan publik), UU 14/2008 (keterbukaan informasi), UU 20/2023 (ASN), PP 94/2021 (disiplin PNS).</li>
+        <li>KepmenPANRB Nomor 674 Tahun 2026 — mekanisme seleksi, materi SKD (TWK 30, TIU 35, TKP 45), penilaian, dan nilai ambang batas. Tercatat di <a href="https://jdih.menpan.go.id" target="_blank" rel="noopener">JDIH KemenPANRB</a>.</li>
+        <li>Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026 — jadwal seleksi CPNS 2026. <a href="https://www.bkn.go.id" target="_blank" rel="noopener">bkn.go.id</a></li>
+        <li>Pengumuman CPNS Kementerian Hukum Nomor SEK.2-KP.02.01-326 (27 November 2026) — formasi dan ketentuan SKB Kementerian Hukum (hanya CAT). <a href="https://kemenkum.go.id" target="_blank" rel="noopener">kemenkum.go.id</a></li>
+        <li><a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener">Portal SSCASN BKN</a> — pendaftaran, kartu ujian, pengumuman resmi.</li>
       </ul>
-      <p class="small muted">Selalu cocokkan jadwal dan ketentuan akhir dengan pengumuman resmi instansi dan SSCASN. Aplikasi ini alat belajar, bukan kanal resmi pemerintah.</p>`]
+      <p><strong>Materi SKB Pengadministrasi Perkantoran (peraturan yang mengatur tugas jabatan):</strong></p>
+      <ul class="tight">
+        <li>Peraturan ANRI Nomor 5 Tahun 2021 — tata naskah dinas.</li>
+        <li>UU Nomor 43 Tahun 2009 — kearsipan.</li>
+        <li>UU Nomor 25 Tahun 2009 — pelayanan publik.</li>
+        <li>UU Nomor 14 Tahun 2008 — keterbukaan informasi publik.</li>
+        <li>UU Nomor 20 Tahun 2023 — Aparatur Sipil Negara.</li>
+        <li>PP Nomor 94 Tahun 2021 — disiplin PNS.</li>
+        <li>SPBE dan aplikasi SRIKANDI — kearsipan dinamis terintegrasi.</li>
+      </ul>
+      <p class="small muted">Materi resmi SKB disusun instansi dan tidak diterbitkan sebagai kisi-kisi publik tunggal; peta belajar SKB di aplikasi ini disusun dari tugas jabatan dan peraturan di atas, bukan bocoran soal.</p>
+      <p><strong>Bank soal:</strong> soal bawaan adalah soal <em>orisinal</em> yang ditulis untuk aplikasi ini mengikuti kisi-kisi resmi di atas — bukan soal resmi BKN dan tidak diambil dari bimbel mana pun. Setiap soal menampilkan label sumbernya. Soal dari berkas yang diunggah pengguna mencantumkan nama berkas dan label sumber asalnya.</p>
+      <p><strong>Metode belajar:</strong> active recall (practice testing) dan spaced repetition berdasarkan tinjauan Dunlosky dkk. (2013) di <em>Psychological Science in the Public Interest</em> dan meta-analisis sesudahnya; interleaving dari riset Rohrer dkk. Simulasi CAT meniru format resmi BKN.</p>
+      <p class="small muted">Selalu cocokkan jadwal dan ketentuan akhir dengan pengumuman resmi instansi dan SSCASN. Aplikasi ini alat belajar pribadi, bukan kanal resmi pemerintah, dan tidak menjanjikan kelulusan.</p>`]
   ];
   function renderMateri() {
     $app.innerHTML = `<span class="chip">Materi ringkas</span><h1>Rangkuman per kategori</h1>
       <p class="muted">Baca singkat, lalu langsung uji dengan latihan. Membaca tanpa menguji diri adalah cara belajar paling lemah menurut riset.</p>
-      ${MATERI.map(([title, body], i) => `<details class="card" style="margin:12px 0" ${i === 0 ? "open" : ""}>
+      ${MATERI.map(([title, body], i) => {
+        if (i === 3 && !profile().skbBawaan) {
+          title = "SKB · " + (profile().formasi === "Belum ditentukan" ? "formasi belum ditentukan" : profile().formasi);
+          body = `<p>Materi SKB tiap formasi berbeda dan disusun instansi masing-masing. Profil ini belum punya materi SKB bawaan — begitu formasimu jelas, kirim materinya lewat tab Ingesti atau ke Liam, dan materi serta soal SKB-mu akan tampil terpisah di sini. Sambil menunggu, fokus SKD dulu: itu gerbangnya untuk semua formasi.</p>`;
+        }
+        return `<details class="card" style="margin:12px 0" ${i === 0 ? "open" : ""}>
         <summary>${esc(title)}</summary><div class="body">${body}
         ${i < 4 ? `<div class="btn-row"><button class="btn secondary" data-train="${["TWK", "TIU", "TKP", "SKB"][i]}">Latihan ${["TWK", "TIU", "TKP", "SKB"][i]} sekarang</button></div>` : ""}
-        </div></details>`).join("")}
-      ${(() => { const imp = [...repoBank.materi, ...importStore.materi]; return imp.length ? `<h2>Materi dari berkasmu</h2>` + imp.map(m =>
+        </div></details>`; }).join("")}
+      ${(() => { const imp = [...repoBank.materi.filter(milikProfil), ...importStore.materi]; return imp.length ? `<h2>Materi dari berkasmu</h2>` + imp.map(m =>
         `<details class="card" style="margin:12px 0"><summary>${esc(m.judul)}</summary><div class="body">
          <p style="white-space:pre-wrap">${esc(m.isi.slice(0, 6000))}</p>
          <p class="small muted">Sumber: <strong>${esc((m.sumber || {}).label || "-")}</strong>${(m.sumber || {}).berkas ? ` (${esc(m.sumber.berkas)})` : ""}</p>
@@ -659,7 +728,7 @@
     const frequentWrong = Q.map(q => ({ q, s: state.stats[q.id] }))
       .filter(x => x.s && x.s.wrong >= 2).sort((a, b) => b.s.wrong - a.s.wrong).slice(0, 8);
     $app.innerHTML = `
-      <span class="chip">Dashboard progres</span><h1>Progres Liam</h1>
+      <span class="chip">Dashboard progres</span><h1>Progres ${esc(profile().nama)}</h1>
       <div class="grid">
         <div class="card"><div class="num">${t.seen}</div><div class="lbl">Soal dikerjakan</div></div>
         <div class="card"><div class="num">${t.acc}%</div><div class="lbl">Capaian skor rata-rata</div></div>
@@ -900,7 +969,8 @@ Pembahasan: Alasan jawaban benar.</pre>
         kategori: document.getElementById("ingKat").value || undefined,
         label: document.getElementById("ingLabel").value.trim() || undefined,
         tautan: document.getElementById("ingTautan").value.trim() || undefined,
-        asal: "Berkas milik owner (Liam)"
+        asal: "Berkas milik " + profile().nama,
+        pemilik: profile().id
       };
       const status = document.getElementById("ingStatus");
       const laps = await processFiles(files, meta, status);
@@ -924,10 +994,70 @@ Pembahasan: Alasan jawaban benar.</pre>
     };
   }
 
+  /* ---------- profil pengguna ---------- */
+  function updateProfileBtn() {
+    const b = document.getElementById("profileBtn");
+    if (b) b.textContent = profile().nama;
+  }
+  function switchProfile(id) {
+    if (id === profiles.active) return go("home");
+    save(); saveImport(); saveSession();
+    profiles.active = id; saveProfiles(); refreshKeys();
+    state = load(); importStore = loadImport(); session = null;
+    rebuildBank(); updateProfileBtn();
+    toast("Profil aktif: " + profile().nama + ". Data terpisah dari pengguna lain.");
+    go("home");
+  }
+  function renderProfil() {
+    const aktif = profile();
+    $app.innerHTML = `
+      <span class="chip">Pengguna</span><h1>Siapa yang belajar?</h1>
+      <p class="muted">Tiap pengguna punya progres, soal impor, materi, dan jadwal sendiri-sendiri. SKD (TWK/TIU/TKP) sama untuk semua formasi; SKB dipisah per formasi.</p>
+      ${profiles.list.map(p => `
+        <div class="card" style="margin:10px 0">
+          <div class="rowline"><span><strong>${esc(p.nama)}</strong>
+            <div class="small muted">${esc(p.formasi)} · ${esc(p.instansi)}</div></span>
+            ${p.id === aktif.id ? `<span class="chip good">Aktif</span>`
+              : `<button class="btn secondary" data-switch="${esc(p.id)}">Pakai profil ini</button>`}
+          </div>
+        </div>`).join("")}
+      <h2>Lengkapi profil ${esc(aktif.nama)}</h2>
+      <div class="card">
+        <label class="field">Nama <input id="pfNama" type="text" value="${esc(aktif.nama)}"></label>
+        <label class="field">Instansi <input id="pfInstansi" type="text" value="${esc(aktif.instansi)}" placeholder="cth. Kementerian Hukum"></label>
+        <label class="field">Formasi / jabatan <input id="pfFormasi" type="text" value="${esc(aktif.formasi)}" placeholder="cth. Pengadministrasi Perkantoran"></label>
+        <div class="btn-row"><button class="btn" id="pfSave">Simpan profil</button></div>
+        <p class="small muted">Formasi menentukan materi dan soal SKB profil ini. Materi SKB bisa dikirim lewat tab Ingesti atau ke Liam untuk diproses.</p>
+      </div>
+      <h2>Tambah pengguna</h2>
+      <div class="card">
+        <label class="field">Nama temanmu <input id="pfBaru" type="text" placeholder="Nama"></label>
+        <div class="btn-row"><button class="btn secondary" id="pfAdd">Tambah pengguna</button></div>
+      </div>
+      <p class="small muted" style="text-align:center">Liam CPNS ${APP_VERSION} · xliamvr · Olympus Forge</p>`;
+    $app.querySelectorAll("[data-switch]").forEach(b => b.onclick = () => switchProfile(b.dataset.switch));
+    document.getElementById("pfSave").onclick = () => {
+      aktif.nama = document.getElementById("pfNama").value.trim() || aktif.nama;
+      aktif.instansi = document.getElementById("pfInstansi").value.trim() || "Belum ditentukan";
+      aktif.formasi = document.getElementById("pfFormasi").value.trim() || "Belum ditentukan";
+      saveProfiles(); updateProfileBtn(); toast("Profil " + aktif.nama + " disimpan."); renderProfil();
+    };
+    document.getElementById("pfAdd").onclick = () => {
+      const nama = document.getElementById("pfBaru").value.trim();
+      if (!nama) return toast("Isi namanya dulu.");
+      const id = ING.norm(nama).replace(/ /g, "-") + "-" + ING.hash(nama + Date.now()).slice(0, 4);
+      profiles.list.push({ id, nama, instansi: "Belum ditentukan", formasi: "Belum ditentukan", skbBawaan: false });
+      saveProfiles(); toast("Pengguna " + nama + " ditambahkan."); renderProfil();
+    };
+  }
+
   /* ---------- init ---------- */
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
+  const profileBtn = document.getElementById("profileBtn");
+  if (profileBtn) profileBtn.onclick = () => go("profil");
+  updateProfileBtn();
   rebuildBank();
   go("home");
   /* bank tambahan dari repo: hasil ingesti yang di-push Hephaestus */

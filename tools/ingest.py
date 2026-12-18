@@ -159,10 +159,11 @@ def main():
     ap.add_argument("--kategori", default=None, choices=["TWK", "TIU", "TKP", "SKB"])
     ap.add_argument("--tautan", default=None, help="tautan referensi resmi bila ada")
     ap.add_argument("--asal", default="Berkas milik owner (Liam)")
+    ap.add_argument("--pemilik", default="bersama", help="id profil pemilik soal (liam/fikri/bersama)")
     args = ap.parse_args()
 
     meta = {"label": args.label, "kategori": args.kategori,
-            "tautan": args.tautan, "asal": args.asal}
+            "tautan": args.tautan, "asal": args.asal, "pemilik": args.pemilik}
     meta = {k: v for k, v in meta.items() if v}
 
     agg = {"soal": [], "karantina": [], "materi": []}

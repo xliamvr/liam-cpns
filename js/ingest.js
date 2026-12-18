@@ -94,6 +94,7 @@
       tingkat_kesulitan: ["mudah", "sedang", "sulit"].includes(String(raw.tingkat_kesulitan || "").toLowerCase())
         ? String(raw.tingkat_kesulitan).toLowerCase() : "belum-dinilai",
       sumber,
+      pemilik: clean(raw.pemilik || meta.pemilik || "bersama"),
       kualitas: flags,
       hash: hash(norm(pertanyaan))
     };
@@ -241,7 +242,8 @@
     const materi = (Array.isArray(data && data.materi) ? data.materi : []).map(m => ({
       judul: clean(m.judul || m.title || "Materi impor"),
       isi: String(m.isi || m.body || m.content || ""),
-      sumber: m.sumber && m.sumber.label ? m.sumber : sumberDari(meta)
+      sumber: m.sumber && m.sumber.label ? m.sumber : sumberDari(meta),
+      pemilik: clean(m.pemilik || meta.pemilik || "bersama")
     })).filter(m => m.isi);
     return {
       soal: hasil.filter(h => !h.karantina.length).map(h => h.soal),
