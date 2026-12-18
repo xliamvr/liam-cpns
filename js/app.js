@@ -51,6 +51,7 @@
     LS_IMPORT = "liamCpnsImportV1:" + profile().id;
   }
   let importStore = loadImport();
+  let sharedImport = { soal: [], materi: [], laporan: [] };
   let repoBank = { soal: [], materi: [] };
   function loadImport() {
     try { const d = JSON.parse(localStorage.getItem(LS_IMPORT)); if (d && Array.isArray(d.soal)) return d; } catch (e) {}
@@ -87,6 +88,13 @@
       catch (e) { toast("Penyimpanan perangkat penuh; bank impor tidak tersimpan."); }
     });
   }
+  async function loadSharedAsync() {
+    try {
+      const d = await idbGet("liamCpnsImportBersama");
+      if (d && Array.isArray(d.soal)) { sharedImport = d; rebuildBank(); if (view === "home" || view === "ingesti") go(view); }
+    } catch (e) {}
+  }
+  function saveShared() { idbSet("liamCpnsImportBersama", sharedImport).catch(() => {}); }
   async function loadImportAsync() {
     try {
       const d = await idbGet(LS_IMPORT);
@@ -112,7 +120,7 @@
     const base = baseUntukProfil();
     const seen = new Set(base.map(q => ING.norm(q.q)));
     const extra = [];
-    for (const std of [...repoBank.soal.filter(milikProfil), ...importStore.soal]) {
+    for (const std of [...repoBank.soal.filter(milikProfil), ...sharedImport.soal, ...importStore.soal]) {
       const k = ING.norm(std.pertanyaan);
       if (!k || seen.has(k)) continue;
       seen.add(k); extra.push(toAppQ(std));
@@ -679,7 +687,7 @@
         <summary>${esc(title)}</summary><div class="body">${body}
         ${i < 4 ? `<div class="btn-row"><button class="btn secondary" data-train="${["TWK", "TIU", "TKP", "SKB"][i]}">Latihan ${["TWK", "TIU", "TKP", "SKB"][i]} sekarang</button></div>` : ""}
         </div></details>`; }).join("")}
-      ${(() => { const imp = [...repoBank.materi.filter(milikProfil), ...importStore.materi]; return imp.length ? `<h2>Materi dari berkasmu</h2>` + imp.map(m =>
+      ${(() => { const imp = [...repoBank.materi.filter(milikProfil), ...sharedImport.materi, ...importStore.materi]; return imp.length ? `<h2>Materi dari berkasmu</h2>` + imp.map(m =>
         `<details class="card" style="margin:12px 0"><summary>${esc(m.judul)}</summary><div class="body">
          <p style="white-space:pre-wrap">${esc(m.isi.slice(0, 6000))}</p>
          <p class="small muted">Sumber: <strong>${esc((m.sumber || {}).label || "-")}</strong>${(m.sumber || {}).berkas ? ` (${esc(m.sumber.berkas)})` : ""}</p>
@@ -929,7 +937,9 @@
       try {
         const hasil = await extractHasil(file, meta);
         const gabung = ING.mergeBank(Q.map(q => ({ pertanyaan: q.q })), hasil.soal);
-        importStore.soal.push(...gabung.masuk);
+        for (const q of gabung.masuk)
+          (q.pemilik === "bersama" ? sharedImport.soal : importStore.soal).push(q);
+        saveShared();
         const materiKeys = new Set(importStore.materi.map(x => ING.norm(x.judul + x.isi.slice(0, 200))));
         for (const mt of hasil.materi || [])
           if (!materiKeys.has(ING.norm(mt.judul + mt.isi.slice(0, 200)))) importStore.materi.push(mt);
@@ -953,13 +963,13 @@
     const perKat = {};
     Q.forEach(q => { perKat[q.cat] = (perKat[q.cat] || 0) + 1; });
     const sumberImpor = {};
-    importStore.soal.forEach(q => { const b = q.sumber.berkas; sumberImpor[b] = (sumberImpor[b] || 0) + 1; });
+    [...sharedImport.soal, ...importStore.soal].forEach(q => { const b = q.sumber.berkas; sumberImpor[b] = (sumberImpor[b] || 0) + 1; });
     $app.innerHTML = `
       <span class="chip">Modul ingesti</span><h1>Tambah materi dari berkasmu</h1>
       <p class="muted">Unggah berkas materi milikmu sendiri — soal, kunci, pembahasan, dan materinya diekstrak, distandardisasi, dicek duplikatnya, lalu masuk bank soal <strong>dengan sumbernya selalu tampil</strong> di tiap soal. Atau kirim berkasnya ke Hephaestus di chat: diproses dari sisi teknis, di-push ke repo, dan web ini mengambilnya otomatis.</p>
       <div class="grid">
         <div class="card"><div class="num">${Q.length}</div><div class="lbl">Total bank soal (${Object.entries(perKat).map(([k, v]) => k + " " + v).join(" · ")})</div></div>
-        <div class="card"><div class="num">${importStore.soal.length + repoBank.soal.length}</div><div class="lbl">Soal hasil ingesti berkasmu</div></div>
+        <div class="card"><div class="num">${importStore.soal.length + sharedImport.soal.length + repoBank.soal.length}</div><div class="lbl">Soal hasil ingesti berkasmu</div></div>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Unggah berkas</h3>
@@ -1030,12 +1040,14 @@ Pembahasan: Alasan jawaban benar.</pre>
       const berkas = b.dataset.hapusSumber;
       if (!confirm("Hapus semua soal impor dari " + berkas + " di perangkat ini?")) return;
       importStore.soal = importStore.soal.filter(q => q.sumber.berkas !== berkas);
+      sharedImport.soal = sharedImport.soal.filter(q => q.sumber.berkas !== berkas);
+      saveShared();
       importStore.materi = importStore.materi.filter(m => (m.sumber || {}).berkas !== berkas);
       saveImport(); rebuildBank(); renderIngesti();
     });
     const exp = document.getElementById("ingExport");
     if (exp) exp.onclick = () => {
-      const blob = new Blob([JSON.stringify({ soal: importStore.soal, materi: importStore.materi }, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ soal: [...sharedImport.soal, ...importStore.soal], materi: importStore.materi }, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob); a.download = "liam-cpns-bank-impor.json"; a.click();
       URL.revokeObjectURL(a.href);
@@ -1108,7 +1120,7 @@ Pembahasan: Alasan jawaban benar.</pre>
   updateProfileBtn();
   rebuildBank();
   go("home");
-  loadImportAsync();
+  loadImportAsync(); loadSharedAsync();
   /* bank tambahan dari repo: hasil ingesti yang di-push Hephaestus */
   if (location.protocol.startsWith("http")) {
     fetch("data/bank-tambahan.json", { cache: "no-cache" })
