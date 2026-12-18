@@ -258,7 +258,7 @@
   function startSession(mode, questions, minutes, title) {
     session = {
       mode, title, startedAt: Date.now(),
-      endsAt: minutes ? Date.now() + minutes * 60000 : null,
+      endsAt: minutes ? Date.now() + minutes * 60000 : null, durationMin: minutes || null,
       idx: 0, immediate: mode === "latihan" || mode === "ulangan" || mode === "campuran",
       items: questions.map(q => ({ qid: q.id, order: shuffle([0, 1, 2, 3, 4]), answer: null, flagged: false, revealed: !(state.settings.recall && (mode === "latihan" || mode === "ulangan" || mode === "campuran")), checked: false, recorded: false }))
     };
@@ -329,7 +329,11 @@
       <h3>Peta soal</h3>
       <div class="navgrid">${session.items.map((it, i) =>
         `<button data-nav="${i}" class="${it.answer !== null ? "answered" : ""} ${i === session.idx ? "current" : ""} ${it.flagged ? "flagged" : ""}" aria-label="Soal ${i + 1}">${i + 1}</button>`).join("")}</div>
-      <p class="small muted">Titik merah = ditandai ragu. Progres sesi tersimpan otomatis; kamu bisa menutup aplikasi dan melanjutkannya nanti.</p>`;
+      <p class="small muted">Titik merah = ditandai ragu. Progres sesi tersimpan otomatis; kamu bisa menutup aplikasi dan melanjutkannya nanti.</p>
+      <div class="btn-row">
+        <button class="btn ghost" id="restartBtn">Restart sesi ini</button>
+        <button class="btn ghost" id="quitBtn">Keluar sesi</button>
+      </div>`;
 
     const reveal = document.getElementById("revealBtn");
     if (reveal) reveal.onclick = () => { item.revealed = true; saveSession(); renderSession(); };
@@ -346,6 +350,21 @@
       const kosong = session.items.length - answered;
       if (kosong > 0 && !confirm(`Masih ada ${kosong} soal kosong (nilai 0). Tetap kumpulkan?`)) return;
       finishSession();
+    };
+    document.getElementById("restartBtn").onclick = () => {
+      if (!confirm("Restart sesi ini dari soal pertama? Jawaban di sesi ini dihapus, progres belajar keseluruhan tetap tersimpan.")) return;
+      const menit = session.durationMin || (session.endsAt ? Math.round((session.endsAt - session.startedAt) / 60000) : null);
+      session.startedAt = Date.now();
+      session.endsAt = menit ? Date.now() + menit * 60000 : null;
+      session.idx = 0;
+      session.items.forEach(it => { it.order = shuffle([0,1,2,3,4]); it.answer = null; it.flagged = false; it.checked = false; it.recorded = false;
+        it.revealed = !(state.settings.recall && session.immediate); });
+      saveSession(); renderSession(); window.scrollTo({ top: 0 });
+      toast("Sesi di-restart dari awal.");
+    };
+    document.getElementById("quitBtn").onclick = () => {
+      if (!confirm("Keluar dari sesi ini? Sesi tetap tersimpan dan bisa dilanjutkan dari beranda.")) return;
+      go("home");
     };
     startTimer();
   }

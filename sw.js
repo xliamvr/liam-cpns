@@ -1,7 +1,7 @@
 /* Naikkan versi cache ini setiap rilis agar HP mengambil data terbaru.
    Strategi network-first: online selalu ambil versi terbaru dari GitHub Pages,
    offline memakai salinan terakhir. Progres belajar di localStorage tidak disentuh. */
-const CACHE = "liam-cpns-v13.0.0-ingesti";
+const CACHE = "liam-cpns-v14.0.0-ingesti";
 const ASSETS = ["./", "index.html", "css/style.css", "js/questions.js", "js/ingest.js", "data/bank-tambahan.json", "js/app.js", "assets/icon.svg", "manifest.webmanifest"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
