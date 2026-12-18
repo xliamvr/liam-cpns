@@ -7,6 +7,7 @@
   const byId = Object.fromEntries(Q.map(q => [q.id, q]));
   const $app = document.getElementById("app");
   const LS = "liamCpnsV1", LS_SESSION = "liamCpnsSessionV1", LS_THEME = "liamCpnsTheme";
+  const APP_VERSION = "v1.0.0";
   const PASS = { TWK: 65, TIU: 80, TKP: 166 };
   const CAT_LABEL = { TWK: "TWK · Wawasan Kebangsaan", TIU: "TIU · Intelegensia Umum", TKP: "TKP · Karakteristik Pribadi", SKB: "SKB · Perkantoran" };
 
@@ -349,7 +350,7 @@
           <button class="btn ghost" id="toMateri">Baca materi ringkas</button>
         </div>
       </div>
-      <p class="small muted" style="text-align:center;margin-top:18px">Liam CPNS v1.0.0 · xliamvr · Olympus Forge<br>Soal latihan orisinal sesuai kisi-kisi, bukan soal resmi BKN.</p>`;
+      <p class="small muted" style="text-align:center;margin-top:18px">Liam CPNS ${APP_VERSION} · xliamvr · Olympus Forge<br>Soal latihan orisinal sesuai kisi-kisi, bukan soal resmi BKN.</p>`;
     document.getElementById("ctaDue").onclick = () => due ? startUlangan() : startCampuran(20);
     document.getElementById("ctaCat").onclick = () => go("cat");
     document.getElementById("toJadwal").onclick = () => go("jadwal");
@@ -655,7 +656,7 @@
         </div>
         <input type="file" id="importFile" accept="application/json" hidden>
       </div>
-      <p class="small muted" style="text-align:center">Liam CPNS v1.0.0 · xliamvr · Olympus Forge</p>`;
+      <p class="small muted" style="text-align:center">Liam CPNS ${APP_VERSION} · xliamvr · Olympus Forge</p>`;
     const rf = document.getElementById("retryFrequent");
     if (rf) rf.onclick = () => startSession("ulangan", shuffle(frequentWrong.map(x => x.q)), null, "Ulangan soal sering salah");
     document.getElementById("exportBtn").onclick = () => {

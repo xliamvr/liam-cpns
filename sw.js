@@ -1,4 +1,7 @@
-const CACHE = "liam-cpns-v1";
+/* Naikkan versi cache ini setiap rilis agar HP mengambil data terbaru.
+   Strategi network-first: online selalu ambil versi terbaru dari GitHub Pages,
+   offline memakai salinan terakhir. Progres belajar di localStorage tidak disentuh. */
+const CACHE = "liam-cpns-v1.0.0";
 const ASSETS = ["./", "index.html", "css/style.css", "js/questions.js", "js/app.js", "assets/icon.svg", "manifest.webmanifest"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

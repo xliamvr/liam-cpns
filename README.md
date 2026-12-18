@@ -29,6 +29,16 @@ sw.js             service worker offline
 RISET.md          hasil riset kisi-kisi, SKB, dan metode belajar
 ```
 
+## Pembaruan data
+
+Repo ini sumber kebenaran aplikasi. Setiap push ke branch `main` otomatis
+men-deploy ulang GitHub Pages, jadi soal, materi, dan fitur selalu versi
+terbaru tanpa install ulang. Service worker memakai strategi network-first
+(online = ambil terbaru, offline = salinan terakhir) dan versi cache di
+`sw.js` dinaikkan tiap rilis bersama `APP_VERSION` di `js/app.js`.
+Progres belajar tersimpan di localStorage perangkat dan tidak terhapus
+oleh pembaruan; ekspor JSON berkala tetap disarankan sebagai cadangan.
+
 ## Deploy
 
 - **GitHub Pages**: buat repo baru, unggah seluruh isi folder ini, aktifkan Pages dari branch utama. Tidak ada proses build.
