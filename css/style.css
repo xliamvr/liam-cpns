@@ -1,38 +1,41 @@
-/* Bahasa desain keluarga LiamvTrade: Olympus / Asgard / Tartarus, glass, living background */
+/* Sistem tema hasil riset kenyamanan belajar (lihat RISET-TEMA.md):
+   Olympus = Soft Light Paper (default siang) · Asgard = Midnight Slate (malam)
+   Tartarus = Sepia Warm Dark (fokus/maraton). Tanpa putih/hitam pekat;
+   kontras teks 12-15:1, teks sekunder >7:1 (WCAG AAA), aksen >4.5:1. */
 :root{ --radius:18px; --font-display:'Pirata One',Georgia,serif; }
 html[data-theme="olympus"]{
-  --bg:#f6f1e3; --surface:rgba(255,252,244,.74); --surface2:rgba(255,255,255,.85);
-  --text:#2a2008; --muted:#7a6a45; --gold:#9a7208; --gold2:#d4af37;
-  --gold-soft:rgba(212,175,55,.22); --line:rgba(180,130,20,.35);
-  --good:#14703f; --good-bg:rgba(34,160,90,.16); --bad:#b3261e; --bad-bg:rgba(220,70,60,.14);
-  --warn:#9a6206; --warn-bg:rgba(240,190,60,.22); --shadow:0 14px 36px -14px rgba(120,90,10,.35);
-  --orb1:rgba(245,197,66,.55); --orb2:rgba(255,240,200,.85); --orb3:rgba(212,175,55,.4);
-  --on-accent:#2a2008; --glow:rgba(212,175,55,.55);
+  --bg:#f7f3ea; --surface:rgba(255,252,244,.88); --surface2:#efe7d6;
+  --text:#2b2620; --muted:#5f5648; --gold:#8a6414; --gold2:#b98a2e;
+  --gold-soft:rgba(185,138,46,.16); --line:#d8cdb8;
+  --good:#176b45; --good-bg:rgba(23,107,69,.12); --bad:#b3261e; --bad-bg:rgba(179,38,30,.10);
+  --warn:#8a5a06; --warn-bg:rgba(217,164,65,.18); --shadow:0 10px 28px -16px rgba(90,70,30,.35);
+  --orb1:rgba(217,180,91,.35); --orb2:rgba(255,240,200,.6); --orb3:rgba(185,138,46,.25);
+  --on-accent:#fffaf0; --glow:rgba(185,138,46,.4);
 }
 html[data-theme="asgard"]{
-  --bg:#0d0718; --surface:rgba(32,20,56,.62); --surface2:rgba(44,28,76,.7);
-  --text:#f5f0ff; --muted:#c9b8ec; --gold:#c084fc; --gold2:#f59e0b;
-  --gold-soft:rgba(168,85,247,.24); --line:rgba(168,85,247,.38);
-  --good:#5fd598; --good-bg:rgba(34,160,90,.2); --bad:#ff9d94; --bad-bg:rgba(220,70,60,.2);
-  --warn:#f2c14e; --warn-bg:rgba(240,190,60,.18); --shadow:0 14px 36px -14px rgba(0,0,0,.6);
-  --orb1:rgba(147,51,234,.5); --orb2:rgba(245,158,11,.28); --orb3:rgba(99,102,241,.45);
-  --on-accent:#ffffff; --glow:rgba(168,85,247,.65);
+  --bg:#161b22; --surface:rgba(31,38,48,.88); --surface2:#27313d;
+  --text:#e6e9ee; --muted:#a8b3c0; --gold:#d9b45b; --gold2:#e8c97a;
+  --gold-soft:rgba(217,180,91,.16); --line:#33404f;
+  --good:#6fd3a7; --good-bg:rgba(111,211,167,.14); --bad:#ff9d94; --bad-bg:rgba(255,157,148,.14);
+  --warn:#f2c14e; --warn-bg:rgba(242,193,78,.14); --shadow:0 10px 28px -16px rgba(0,0,0,.55);
+  --orb1:rgba(90,120,160,.28); --orb2:rgba(217,180,91,.16); --orb3:rgba(70,90,130,.25);
+  --on-accent:#241a05; --glow:rgba(217,180,91,.35);
 }
 html[data-theme="tartarus"]{
-  --bg:#000000; --surface:rgba(14,14,14,.8); --surface2:rgba(22,22,22,.88);
-  --text:#ffffff; --muted:#b5b5b5; --gold:#ffffff; --gold2:#d4d4d4;
-  --gold-soft:rgba(255,255,255,.14); --line:rgba(255,255,255,.32);
-  --good:#7ee2ae; --good-bg:rgba(34,160,90,.22); --bad:#ffb1a8; --bad-bg:rgba(220,70,60,.22);
-  --warn:#f2d38a; --warn-bg:rgba(240,190,60,.16); --shadow:0 14px 36px -14px rgba(255,255,255,.1);
-  --orb1:rgba(255,255,255,.14); --orb2:rgba(255,255,255,.07); --orb3:rgba(255,255,255,.1);
-  --on-accent:#000000; --glow:rgba(255,255,255,.6);
+  --bg:#211a14; --surface:rgba(44,35,27,.9); --surface2:#382c21;
+  --text:#ede3d3; --muted:#c4b299; --gold:#d9a441; --gold2:#eabb63;
+  --gold-soft:rgba(217,164,65,.16); --line:#4a3b2c;
+  --good:#8fd0a8; --good-bg:rgba(143,208,168,.14); --bad:#ffab9e; --bad-bg:rgba(255,171,158,.14);
+  --warn:#f2d38a; --warn-bg:rgba(242,211,138,.14); --shadow:0 10px 28px -16px rgba(0,0,0,.5);
+  --orb1:rgba(217,164,65,.2); --orb2:rgba(160,110,60,.18); --orb3:rgba(217,164,65,.14);
+  --on-accent:#2a1c05; --glow:rgba(217,164,65,.35);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--bg); color:var(--text);
   font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:16px; line-height:1.55; padding-bottom:96px;
+  font-size:16.5px; line-height:1.62; padding-bottom:96px;
 }
 svg{width:22px;height:22px;flex:none}
 button{font:inherit;cursor:pointer}
@@ -83,7 +86,7 @@ p{margin:8px 0}
 .chip.good{background:var(--good-bg);color:var(--good)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
 .chip.warn{background:var(--warn-bg);color:var(--warn)}
 .bar{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden;margin:6px 0 12px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .4s}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .55s ease}
 .rowline{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 details.card{padding:0;overflow:hidden}
 details.card summary{padding:16px;cursor:pointer;font-weight:800;list-style:none}
@@ -105,12 +108,12 @@ label.field select,label.field input{
 .session-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;padding:6px 14px;border-radius:999px;background:var(--gold-soft);color:var(--gold)}
 .timer.danger{background:var(--bad-bg);color:var(--bad)}
-.qcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);margin:14px 0}
-.qtext{font-size:17.5px;font-weight:600;line-height:1.6;margin:10px 0 16px;white-space:pre-line}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:14px 0}
+.qtext{font-size:18px;font-weight:600;line-height:1.65;margin:10px 0 16px;white-space:pre-line}
 .opts{display:grid;gap:10px}
 .opt{
   display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
-  padding:14px;border-radius:14px;border:1.5px solid var(--line);
+  padding:15px 16px;border-radius:14px;border:1.5px solid var(--line);transition:border-color .18s ease,background .18s ease;
   background:var(--surface);color:var(--text);min-height:52px;line-height:1.45;
 }
 .opt .letter{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-weight:800;font-size:13px}
@@ -150,9 +153,9 @@ label.field select,label.field input{
 /* ===== lapisan universe: background hidup, glass, hero melayang, dock ring ===== */
 #bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:var(--bg);transition:background .5s}
 #bg .orb{position:absolute;border-radius:50%;filter:blur(46px);will-change:transform}
-#bg .orb1{width:52vmax;height:52vmax;left:-16vmax;top:-20vmax;background:radial-gradient(circle,var(--orb1),transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
-#bg .orb2{width:44vmax;height:44vmax;right:-14vmax;top:12vh;background:radial-gradient(circle,var(--orb2),transparent 65%);animation:drift2 32s ease-in-out infinite alternate}
-#bg .orb3{width:48vmax;height:48vmax;left:8vw;bottom:-24vmax;background:radial-gradient(circle,var(--orb3),transparent 65%);animation:drift1 38s ease-in-out infinite alternate-reverse}
+#bg .orb1{width:52vmax;height:52vmax;left:-16vmax;top:-20vmax;background:radial-gradient(circle,var(--orb1),transparent 65%);animation:drift1 70s ease-in-out infinite alternate}
+#bg .orb2{width:44vmax;height:44vmax;right:-14vmax;top:12vh;background:radial-gradient(circle,var(--orb2),transparent 65%);animation:drift2 85s ease-in-out infinite alternate}
+#bg .orb3{width:48vmax;height:48vmax;left:8vw;bottom:-24vmax;background:radial-gradient(circle,var(--orb3),transparent 65%);animation:drift1 95s ease-in-out infinite alternate-reverse}
 #bg .stars{position:absolute;inset:0;opacity:.55;
   background-image:
     radial-gradient(1.5px 1.5px at 12% 22%,var(--gold2) 50%,transparent 51%),
@@ -163,7 +166,7 @@ label.field select,label.field input{
     radial-gradient(1px 1px at 93% 28%,var(--gold2) 50%,transparent 51%),
     radial-gradient(1px 1px at 44% 88%,var(--gold2) 50%,transparent 51%),
     radial-gradient(1.5px 1.5px at 24% 46%,var(--gold2) 50%,transparent 51%);
-  animation:twinkle 5s ease-in-out infinite alternate}
+  animation:twinkle 9s ease-in-out infinite alternate}
 @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vh) scale(1.12)}}
 @keyframes drift2{from{transform:translate(0,0) scale(1.08)}to{transform:translate(-5vw,6vh) scale(.96)}}
 @keyframes twinkle{from{opacity:.3}to{opacity:.65}}
@@ -176,9 +179,9 @@ label.field select,label.field input{
   backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);
 }
 .hero{background:linear-gradient(150deg,var(--surface) 0%,var(--gold-soft) 130%);position:relative;overflow:hidden}
-.hero-art{color:var(--gold);opacity:.9;max-width:340px;margin:2px auto 6px;filter:drop-shadow(0 10px 22px var(--glow));animation:floaty 6s ease-in-out infinite}
+.hero-art{color:var(--gold);opacity:.9;max-width:340px;margin:2px auto 6px;filter:drop-shadow(0 10px 22px var(--glow));animation:floaty 9s ease-in-out infinite}
 .hero-art svg{width:100%;height:auto}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .brand strong{font-family:var(--font-display);font-size:19px;letter-spacing:.1em;font-weight:400}
 .brand .ver{font-style:normal;font-family:inherit;font-size:11px;vertical-align:super;color:var(--gold);letter-spacing:.04em}
 .theme-picker{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(12px)}
@@ -201,3 +204,14 @@ label.field select,label.field input{
 pre{background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:10px;overflow:auto}
 
 .profile-btn{background:var(--gold-soft);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 12px;font-weight:800;font-size:12.5px;cursor:pointer;max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Fokus soal: latar diam & meredup saat sesi berjalan; hormati reduced-motion */
+body:has(.qcard) #bg{opacity:.35}
+body:has(.qcard) #bg .orb{animation-play-state:paused}
+.btn,.seg button,.icon-btn{transition:background .18s ease,border-color .18s ease,transform .12s ease}
+.btn:active,.seg button:active{transform:scale(.985)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.timer,.countdown b,.card .num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
