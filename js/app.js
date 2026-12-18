@@ -17,7 +17,7 @@
   const LS_PROFILES = "liamCpnsProfilesV1";
   const PROFILE_BAWAAN = [
     { id: "liam", nama: "Ilham", instansi: "Kementerian Hukum", formasi: "Pengadministrasi Perkantoran", skbBawaan: true },
-    { id: "fikri", nama: "Fikri", instansi: "Belum ditentukan", formasi: "Belum ditentukan", skbBawaan: false }
+    { id: "fikri", nama: "Fikri", instansi: "Kementerian Pertanian", formasi: "Pengawas Benih Tanaman Terampil", skbBawaan: false }
   ];
   let profiles = loadProfiles();
   function loadProfiles() {
@@ -26,6 +26,11 @@
       if (d && Array.isArray(d.list) && d.list.length) {
         const liam = d.list.find(x => x.id === "liam");
         if (liam && liam.nama === "Liam") liam.nama = "Ilham";
+        const fikri = d.list.find(x => x.id === "fikri");
+        if (fikri && fikri.formasi === "Belum ditentukan") {
+          fikri.instansi = "Kementerian Pertanian";
+          fikri.formasi = "Pengawas Benih Tanaman Terampil";
+        }
         return d;
       }
     } catch (e) {}

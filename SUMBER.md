@@ -40,3 +40,17 @@ meniru format resmi BKN.
 
 Aplikasi ini alat belajar pribadi, bukan kanal resmi pemerintah, dan tidak
 menjanjikan kelulusan. Selalu cocokkan dengan pengumuman resmi instansi.
+
+## Formasi Fikri — Pengawas Benih Tanaman Terampil, Kementerian Pertanian
+- PermenPANRB 23/2024 — Jabatan Fungsional di Bidang Pertanian (tugas,
+  jenjang, kualifikasi PBT; Terampil = D-III).
+- Pengumuman Kementerian Pertanian B-3728/KP.110/A2/11/2026 (28 Nov 2026)
+  — seleksi CPNS Kementan, SKD 40% / SKB 60%, SKB CAT + non-CAT.
+- UU 22/2019 — Sistem Budi Daya Pertanian Berkelanjutan.
+- PP 26/2021 — Penyelenggaraan Bidang Pertanian.
+- Permentan 12/2018 — Produksi, Sertifikasi, dan Peredaran Benih Tanaman.
+- Permentan 4/2026 — Produksi, Sertifikasi, dan Pengawasan Peredaran
+  Benih Hortikultura.
+- UU 29/2000 — Perlindungan Varietas Tanaman.
+- Portal CASN Kementan: https://casn.pertanian.go.id
+Bank soal SKB profil Fikri orisinal, disusun dari sumber di atas.

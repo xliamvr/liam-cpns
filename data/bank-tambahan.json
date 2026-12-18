@@ -1,5 +1,1006 @@
 {
   "keterangan": "Bank soal tambahan hasil ingesti berkas milik owner. Diisi lewat tools/ingest.py lalu di-push; web memuatnya otomatis. Setiap soal wajib membawa sumber.",
-  "soal": [],
-  "materi": []
+  "soal": [
+    {
+      "id_soal": "imp-557579cc",
+      "kategori": "SKB",
+      "topik": "Tugas jabatan",
+      "pertanyaan": "Ruang lingkup kegiatan jabatan fungsional Pengawas Benih Tanaman meliputi …",
+      "opsi": [
+        "Penilaian varietas, sertifikasi benih, pengawasan peredaran benih, pengujian mutu benih, dan penerapan sistem manajemen mutu",
+        "Penyuluhan pertanian, pengendalian OPT, dan pengawasan pupuk",
+        "Pemeriksaan karantina hewan dan tumbuhan di pintu pemasukan",
+        "Pengawasan mutu hasil pertanian dan analisis pasar hasil pertanian",
+        "Pengawasan alat dan mesin pertanian serta sarana produksi"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "PermenPANRB 23/2024 menetapkan ruang lingkup PBT: penilaian varietas, sertifikasi benih, pengawasan peredaran benih, pengujian mutu benih, dan penerapan sistem manajemen mutu.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "557579cc"
+    },
+    {
+      "id_soal": "imp-0b5af025",
+      "kategori": "SKB",
+      "topik": "Tugas jabatan",
+      "pertanyaan": "Jenjang Pengawas Benih Tanaman kategori keterampilan dengan kualifikasi D-III adalah …",
+      "opsi": [
+        "Pemula",
+        "Terampil",
+        "Mahir",
+        "Penyelia",
+        "Ahli Pertama"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Kategori keterampilan: Pemula (SMK pertanian), Terampil (D-III), Mahir, Penyelia. Ahli Pertama adalah kategori keahlian untuk S-1/D-IV.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "0b5af025"
+    },
+    {
+      "id_soal": "imp-87344348",
+      "kategori": "SKB",
+      "topik": "Tugas jabatan",
+      "pertanyaan": "Instansi pembina jabatan fungsional Pengawas Benih Tanaman adalah …",
+      "opsi": [
+        "Badan Karantina Indonesia",
+        "Kementerian Pertanian",
+        "Kementerian PANRB",
+        "Badan Standardisasi Nasional",
+        "Pemerintah provinsi"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Kementerian Pertanian adalah instansi pembina jabatan fungsional di bidang pertanian, termasuk PBT.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "87344348"
+    },
+    {
+      "id_soal": "imp-4cb8e568",
+      "kategori": "SKB",
+      "topik": "Kelas benih",
+      "pertanyaan": "Urutan kelas benih hasil perbanyakan generatif bersari bebas dari yang tertinggi adalah …",
+      "opsi": [
+        "BR, BP, BD, BS",
+        "BS, BD, BP, BR",
+        "BD, BS, BR, BP",
+        "BP, BR, BS, BD",
+        "BS, BP, BD, BR"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Kelas benih: Benih Penjenis (BS), Benih Dasar (BD), Benih Pokok (BP), Benih Sebar (BR).",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "4cb8e568"
+    },
+    {
+      "id_soal": "imp-ca0a6dd7",
+      "kategori": "SKB",
+      "topik": "Kelas benih",
+      "pertanyaan": "Warna label untuk Benih Sebar (BR) adalah …",
+      "opsi": [
+        "Putih",
+        "Ungu",
+        "Merah jambu",
+        "Biru",
+        "Kuning"
+      ],
+      "jawaban_benar": 3,
+      "skor_tkp": null,
+      "pembahasan": "Label kelas benih: BS putih, BD ungu, BP merah jambu, BR biru.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "ca0a6dd7"
+    },
+    {
+      "id_soal": "imp-a5901647",
+      "kategori": "SKB",
+      "topik": "Kelas benih",
+      "pertanyaan": "Warna label untuk Benih Dasar (BD) adalah …",
+      "opsi": [
+        "Putih",
+        "Ungu",
+        "Merah jambu",
+        "Biru",
+        "Hijau"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "BD berlabel ungu; BS putih, BP merah jambu, BR biru.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "a5901647"
+    },
+    {
+      "id_soal": "imp-33ecc07c",
+      "kategori": "SKB",
+      "topik": "Kelas benih",
+      "pertanyaan": "Benih yang dihasilkan dari Benih Pokok dan diedarkan untuk pertanaman produksi adalah …",
+      "opsi": [
+        "Benih Penjenis",
+        "Benih Dasar",
+        "Benih Sebar",
+        "Benih inti",
+        "Benih hibrida"
+      ],
+      "jawaban_benar": 2,
+      "skor_tkp": null,
+      "pembahasan": "BR adalah keturunan BP yang diedarkan untuk produksi tanaman konsumsi/industri.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "33ecc07c"
+    },
+    {
+      "id_soal": "imp-c2a8b0b3",
+      "kategori": "SKB",
+      "topik": "Sertifikasi",
+      "pertanyaan": "Tujuan utama sertifikasi benih adalah …",
+      "opsi": [
+        "Menetapkan harga benih di pasaran",
+        "Menjamin mutu benih sesuai standar kelasnya sejak produksi sampai peredaran",
+        "Membatasi jumlah produsen benih",
+        "Menentukan varietas yang boleh ditanam petani",
+        "Mengatur impor benih"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Sertifikasi menjamin kebenaran varietas dan mutu benih sesuai standar melalui pengawasan pertanaman, pascapanen, dan pengujian.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "c2a8b0b3"
+    },
+    {
+      "id_soal": "imp-093fc546",
+      "kategori": "SKB",
+      "topik": "Sertifikasi",
+      "pertanyaan": "Pemeriksaan lapangan pada produksi benih terutama menilai …",
+      "opsi": [
+        "Harga jual benih",
+        "Kebenaran varietas, kemurnian varietas, dan kesehatan tanaman di pertanaman",
+        "Jumlah tenaga kerja produsen",
+        "Luas gudang penyimpanan",
+        "Kelengkapan izin usaha"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Inspeksi lapangan memeriksa isolasi, kemurnian varietas (tanaman menyimpang/off-type), dan serangan penyakit terbawa benih.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "093fc546"
+    },
+    {
+      "id_soal": "imp-3644b53a",
+      "kategori": "SKB",
+      "topik": "Sertifikasi",
+      "pertanyaan": "Kegiatan membuang tanaman yang menyimpang dari ciri varietas di pertanaman produksi benih disebut …",
+      "opsi": [
+        "Roguing",
+        "Thinning",
+        "Pruning",
+        "Grafting",
+        "Mulching"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Roguing adalah pencabutan tanaman off-type dan gulma berbahaya untuk menjaga kemurnian varietas.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "3644b53a"
+    },
+    {
+      "id_soal": "imp-605dbd17",
+      "kategori": "SKB",
+      "topik": "Sertifikasi",
+      "pertanyaan": "Jarak isolasi pada produksi benih bertujuan mencegah …",
+      "opsi": [
+        "Serangan hama gudang",
+        "Penyerbukan silang dengan varietas lain yang mengotori kemurnian genetik",
+        "Kehilangan kadar air benih",
+        "Pencampuran saat pengemasan",
+        "Kerusakan mekanis saat panen"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Isolasi jarak/waktu mencegah kontaminasi polen varietas lain, terutama pada tanaman menyerbuk silang.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "605dbd17"
+    },
+    {
+      "id_soal": "imp-73d13ca7",
+      "kategori": "SKB",
+      "topik": "Pengujian mutu",
+      "pertanyaan": "Pengujian daya berkecambah benih bertujuan mengetahui …",
+      "opsi": [
+        "Kadar air benih",
+        "Persentase benih yang mampu tumbuh normal dalam kondisi optimum",
+        "Kemurnian fisik benih",
+        "Berat 1.000 butir benih",
+        "Kesehatan benih dari patogen"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Uji daya berkecambah menilai viabilitas: persentase kecambah normal pada kondisi pengujian optimum.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "73d13ca7"
+    },
+    {
+      "id_soal": "imp-89868b24",
+      "kategori": "SKB",
+      "topik": "Pengujian mutu",
+      "pertanyaan": "Kadar air benih yang terlalu tinggi selama penyimpanan menyebabkan …",
+      "opsi": [
+        "Daya berkecambah meningkat",
+        "Benih lebih cepat rusak, berjamur, dan kehilangan viabilitas",
+        "Kemurnian varietas meningkat",
+        "Benih menjadi dorman permanen",
+        "Berat benih berkurang drastis"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Kadar air tinggi mempercepat respirasi dan pertumbuhan jamur sehingga viabilitas benih turun.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "89868b24"
+    },
+    {
+      "id_soal": "imp-7dfb64cb",
+      "kategori": "SKB",
+      "topik": "Pengujian mutu",
+      "pertanyaan": "Uji kemurnian benih memisahkan contoh benih menjadi komponen …",
+      "opsi": [
+        "Benih murni, benih tanaman lain, gulma, dan kotoran",
+        "Benih hidup dan benih mati",
+        "Benih besar dan benih kecil",
+        "Benih dorman dan benih aktif",
+        "Benih sehat dan benih sakit"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Analisis kemurnian fisik: benih murni, benih tanaman lain, biji gulma, dan bahan kotoran.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "7dfb64cb"
+    },
+    {
+      "id_soal": "imp-16d6ac6a",
+      "kategori": "SKB",
+      "topik": "Pengujian mutu",
+      "pertanyaan": "Pengujian viabilitas benih secara cepat dengan pewarnaan jaringan hidup menggunakan …",
+      "opsi": [
+        "Larutan tetrazolium",
+        "Larutan iodin",
+        "Air kapur",
+        "Larutan gula",
+        "Minyak tanah"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Uji tetrazolium mewarnai jaringan hidup berwarna merah untuk menilai viabilitas tanpa menunggu perkecambahan.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "16d6ac6a"
+    },
+    {
+      "id_soal": "imp-26e2c9b3",
+      "kategori": "SKB",
+      "topik": "Pengujian mutu",
+      "pertanyaan": "Contoh benih yang diambil untuk pengujian laboratorium harus bersifat …",
+      "opsi": [
+        "Sebanyak mungkin dari satu karung",
+        "Mewakili (representatif) seluruh kelompok/lot benih",
+        "Diambil dari benih paling besar",
+        "Diambil setelah benih diedarkan",
+        "Cukup dari permukaan tumpukan"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Pengambilan contoh mengikuti kaidah sampling agar contoh mewakili lot benih yang diuji.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "26e2c9b3"
+    },
+    {
+      "id_soal": "imp-ccd630b3",
+      "kategori": "SKB",
+      "topik": "Pengujian mutu",
+      "pertanyaan": "Vigor benih berbeda dari daya berkecambah karena vigor menilai …",
+      "opsi": [
+        "Warna kulit benih",
+        "Kemampuan benih tumbuh cepat dan seragam pada kondisi lapangan yang kurang optimum",
+        "Ukuran benih",
+        "Kandungan protein benih",
+        "Ketahanan benih terhadap hama gudang"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Vigor adalah kekuatan tumbuh benih pada kondisi suboptimum; daya berkecambah diuji pada kondisi optimum.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "ccd630b3"
+    },
+    {
+      "id_soal": "imp-6b9d9017",
+      "kategori": "SKB",
+      "topik": "Pengujian mutu",
+      "pertanyaan": "Dormansi benih adalah keadaan benih hidup yang …",
+      "opsi": [
+        "Sudah mati tetapi tampak utuh",
+        "Tidak berkecambah walaupun kondisi lingkungan mendukung",
+        "Berkecambah terlalu cepat",
+        "Kehilangan kadar air seluruhnya",
+        "Terserang patogen terbawa benih"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Benih dorman viabel tetapi tidak berkecambah karena faktor internal, misalnya kulit keras atau inhibitor.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "6b9d9017"
+    },
+    {
+      "id_soal": "imp-44d5a64f",
+      "kategori": "SKB",
+      "topik": "Penilaian varietas",
+      "pertanyaan": "Sebelum varietas baru dilepas untuk diedarkan, calon varietas harus melalui …",
+      "opsi": [
+        "Uji adaptasi dan penilaian keunggulan serta kesesuaian deskripsinya",
+        "Uji pasar di tingkat pengecer",
+        "Sertifikasi organik",
+        "Pengujian residu pestisida saja",
+        "Pendaftaran merek dagang"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Pelepasan varietas didahului uji adaptasi multilokasi dan penilaian oleh tim penilai varietas.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "44d5a64f"
+    },
+    {
+      "id_soal": "imp-58929848",
+      "kategori": "SKB",
+      "topik": "Penilaian varietas",
+      "pertanyaan": "Uji BUSS (baru, unik, seragam, stabil) berkaitan dengan …",
+      "opsi": [
+        "Sertifikasi benih sebar",
+        "Perlindungan Varietas Tanaman (PVT)",
+        "Pengawasan peredaran pupuk",
+        "Karantina tumbuhan",
+        "Standar mutu hasil pertanian"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Uji BUSS adalah syarat hak Perlindungan Varietas Tanaman menurut UU 29/2000.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "58929848"
+    },
+    {
+      "id_soal": "imp-8dc53dc2",
+      "kategori": "SKB",
+      "topik": "Penilaian varietas",
+      "pertanyaan": "Varietas yang sudah dilepas pemerintah dan dianjurkan untuk dibudidayakan disebut …",
+      "opsi": [
+        "Varietas lokal",
+        "Varietas unggul",
+        "Varietas hibrida",
+        "Varietas transgenik",
+        "Varietas introduksi"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Varietas unggul adalah varietas hasil pemuliaan yang telah dilepas dan memiliki keunggulan tertentu.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "8dc53dc2"
+    },
+    {
+      "id_soal": "imp-2455f5a2",
+      "kategori": "SKB",
+      "topik": "Peredaran benih",
+      "pertanyaan": "Benih yang diedarkan wajib memenuhi …",
+      "opsi": [
+        "Standar mutu atau persyaratan teknis minimal dan berlabel sesuai ketentuan",
+        "Harga eceran tertinggi dari pemerintah",
+        "Kemasan bermerek dagang terkenal",
+        "Persetujuan kelompok tani setempat",
+        "Sertifikat organik"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Peredaran benih mensyaratkan mutu sesuai standar/persyaratan teknis minimal dan pelabelan yang benar.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "2455f5a2"
+    },
+    {
+      "id_soal": "imp-91f73d44",
+      "kategori": "SKB",
+      "topik": "Peredaran benih",
+      "pertanyaan": "Label benih sekurang-kurangnya memuat keterangan …",
+      "opsi": [
+        "Nama produsen, varietas, kelas benih, dan masa berlaku label",
+        "Harga jual dan diskon",
+        "Nama pembeli pertama",
+        "Resep pemupukan lengkap",
+        "Jadwal tanam daerah lain"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Label memuat identitas produsen/pengedar, nama varietas, kelas, nomor lot, dan masa berlaku sebagai jaminan mutu.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "91f73d44"
+    },
+    {
+      "id_soal": "imp-9a67dca5",
+      "kategori": "SKB",
+      "topik": "Peredaran benih",
+      "pertanyaan": "Apabila ditemukan benih berlabel tetapi mutunya tidak sesuai standar, tindakan pengawasan yang tepat adalah …",
+      "opsi": [
+        "Membiarkan karena sudah berlabel",
+        "Mengusulkan tindakan penertiban/penghentian peredaran sesuai ketentuan",
+        "Menurunkan harga benih",
+        "Mengubah label menjadi kelas lebih rendah tanpa pengujian",
+        "Menjualnya ke daerah lain"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "PBT memeriksa dokumen, mutu, dan label serta mengusulkan tindakan terhadap pelanggaran peredaran benih.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "9a67dca5"
+    },
+    {
+      "id_soal": "imp-25ba74e7",
+      "kategori": "SKB",
+      "topik": "Peredaran benih",
+      "pertanyaan": "Produsen benih hortikultura wajib memiliki …",
+      "opsi": [
+        "Sertifikat kompetensi produsen benih",
+        "Izin tambang",
+        "Sertifikat halal untuk semua benih",
+        "Hak paten varietas",
+        "Izin impor"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Permentan 4/2026 mewajibkan produsen dan pengedar benih hortikultura memiliki sertifikat kompetensi.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "25ba74e7"
+    },
+    {
+      "id_soal": "imp-acf41e08",
+      "kategori": "SKB",
+      "topik": "Sistem manajemen mutu",
+      "pertanyaan": "Produsen benih skala besar melaksanakan sertifikasi benih melalui …",
+      "opsi": [
+        "Pengawasan pertanaman oleh petani",
+        "Penerapan sistem manajemen mutu yang diaudit pihak ketiga",
+        "Penilaian sendiri tanpa audit",
+        "Uji adaptasi varietas",
+        "Pendaftaran varietas saja"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Badan usaha skala besar menerapkan sistem manajemen mutu (misalnya ISO 9001) yang diaudit lembaga terakreditasi.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "acf41e08"
+    },
+    {
+      "id_soal": "imp-ac5ffc09",
+      "kategori": "SKB",
+      "topik": "Sistem manajemen mutu",
+      "pertanyaan": "Tujuan penerapan sistem manajemen mutu pada produsen benih adalah …",
+      "opsi": [
+        "Menghilangkan seluruh pengawasan pemerintah",
+        "Menjamin mutu benih secara mandiri dan konsisten",
+        "Menambah jumlah varietas",
+        "Menurunkan biaya label",
+        "Mempercepat pelepasan varietas"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "SMM membuat produsen mampu menjamin mutu secara konsisten; PBT membina dan mengawasi penerapannya.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "ac5ffc09"
+    },
+    {
+      "id_soal": "imp-64aae2cb",
+      "kategori": "SKB",
+      "topik": "Regulasi",
+      "pertanyaan": "Undang-undang tentang Sistem Budi Daya Pertanian Berkelanjutan adalah …",
+      "opsi": [
+        "UU 12/1992",
+        "UU 22/2019",
+        "UU 13/2010",
+        "UU 29/2000",
+        "UU 21/2019"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "UU 22/2019 menggantikan UU 12/1992 tentang Sistem Budidaya Tanaman.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "64aae2cb"
+    },
+    {
+      "id_soal": "imp-899ac488",
+      "kategori": "SKB",
+      "topik": "Regulasi",
+      "pertanyaan": "Peraturan pemerintah tentang Penyelenggaraan Bidang Pertanian adalah …",
+      "opsi": [
+        "PP 26/2021",
+        "PP 94/2021",
+        "PP 5/2021",
+        "PP 22/2021",
+        "PP 57/2021"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "PP 26/2021 adalah peraturan pelaksanaan UU 22/2019 di bidang pertanian.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "899ac488"
+    },
+    {
+      "id_soal": "imp-645a15f5",
+      "kategori": "SKB",
+      "topik": "Regulasi",
+      "pertanyaan": "Permentan tentang Produksi, Sertifikasi, dan Peredaran Benih Tanaman adalah …",
+      "opsi": [
+        "Permentan 12/2018",
+        "Permentan 4/2026",
+        "Permentan 23/2021",
+        "Permentan 48/2012",
+        "Permentan 81/2012"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Permentan 12/2018 mengatur produksi, sertifikasi, dan peredaran benih tanaman secara umum.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "645a15f5"
+    },
+    {
+      "id_soal": "imp-1f1bdd42",
+      "kategori": "SKB",
+      "topik": "Regulasi",
+      "pertanyaan": "Permentan 4/2026 mengatur secara khusus …",
+      "opsi": [
+        "Produksi, sertifikasi, dan pengawasan peredaran benih hortikultura",
+        "Jabatan fungsional bidang pertanian",
+        "Karantina hewan dan tumbuhan",
+        "Perlindungan varietas tanaman",
+        "Pupuk bersubsidi"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Permentan 4/2026 menggantikan Permentan 23/2021 tentang pembenihan hortikultura.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "1f1bdd42"
+    },
+    {
+      "id_soal": "imp-1450a3b6",
+      "kategori": "SKB",
+      "topik": "Teknologi benih",
+      "pertanyaan": "Benih hibrida dihasilkan dari …",
+      "opsi": [
+        "Persilangan dua galur inbrida/tetua yang berbeda",
+        "Perbanyakan vegetatif stek",
+        "Penyerbukan sendiri berulang",
+        "Kultur jaringan",
+        "Mutasi radiasi"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Benih hibrida F1 hasil persilangan tetua jantan dan betina galur murni, memanfaatkan heterosis.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "1450a3b6"
+    },
+    {
+      "id_soal": "imp-2966c8a5",
+      "kategori": "SKB",
+      "topik": "Teknologi benih",
+      "pertanyaan": "Keunggulan benih hibrida umumnya tidak dipertahankan pada keturunan berikutnya karena …",
+      "opsi": [
+        "Benih F2 mengalami segregasi sehingga sifatnya tidak seragam",
+        "Benih F2 selalu steril",
+        "Tetua hibrida tidak bisa ditanam lagi",
+        "Label benih hibrida kedaluwarsa",
+        "Hibrida hanya tumbuh di laboratorium"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Generasi F2 bersegregasi; keseragaman dan heterosis F1 menurun.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "2966c8a5"
+    },
+    {
+      "id_soal": "imp-0b862982",
+      "kategori": "SKB",
+      "topik": "Teknologi benih",
+      "pertanyaan": "Perbanyakan benih secara vegetatif dilakukan melalui …",
+      "opsi": [
+        "Biji hasil penyerbukan",
+        "Stek, okulasi, cangkok, atau umbi",
+        "Persilangan buatan",
+        "Penyerbukan oleh lebah",
+        "Kultur embrio saja"
+      ],
+      "jawaban_benar": 1,
+      "skor_tkp": null,
+      "pembahasan": "Perbanyakan vegetatif memakai bagian tanaman selain biji, misalnya stek dan okulasi.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "0b862982"
+    },
+    {
+      "id_soal": "imp-adb77ea7",
+      "kategori": "SKB",
+      "topik": "Kesehatan benih",
+      "pertanyaan": "Penyakit yang ditularkan melalui benih disebut …",
+      "opsi": [
+        "Penyakit terbawa benih (seed-borne disease)",
+        "Penyakit defisiensi hara",
+        "Penyakit fisiologis",
+        "Penyakit pascapanen gudang saja",
+        "Penyakit karena cuaca"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Patogen terbawa benih dapat menyebar ke pertanaman baru; kesehatan benih adalah komponen mutu benih.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "adb77ea7"
+    },
+    {
+      "id_soal": "imp-0a40bcde",
+      "kategori": "SKB",
+      "topik": "Kesehatan benih",
+      "pertanyaan": "Mutu benih mencakup aspek …",
+      "opsi": [
+        "Genetik, fisiologis, fisik, dan kesehatan benih",
+        "Harga, kemasan, merek, dan promosi",
+        "Warna, rasa, aroma, dan tekstur",
+        "Umur simpan saja",
+        "Kandungan gizi untuk konsumsi"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Benih bermutu memenuhi mutu genetik, fisiologis, fisik, serta status kesehatan sesuai standar.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "0a40bcde"
+    },
+    {
+      "id_soal": "imp-b6fca9ee",
+      "kategori": "SKB",
+      "topik": "Pengawasan lapangan",
+      "pertanyaan": "Pemeriksaan pendahuluan pada sertifikasi benih dilakukan untuk menilai …",
+      "opsi": [
+        "Kelayakan lahan, riwayat pertanaman, dan sumber benih yang akan ditanam",
+        "Hasil panen benih",
+        "Mutu benih di gudang",
+        "Label yang sudah tercetak",
+        "Harga benih di pengecer"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Pemeriksaan pendahuluan menilai lahan, isolasi, riwayat tanaman sebelumnya, dan benih sumber.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "b6fca9ee"
+    },
+    {
+      "id_soal": "imp-53a2f468",
+      "kategori": "SKB",
+      "topik": "Pengawasan lapangan",
+      "pertanyaan": "Tanaman sebelumnya pada lahan produksi benih perlu diketahui untuk menghindari …",
+      "opsi": [
+        "Campuran varietas dari benih sisa pertanaman sebelumnya (volunteer)",
+        "Kekurangan pupuk",
+        "Serangan burung",
+        "Kelebihan air irigasi",
+        "Tanah terlalu subur"
+      ],
+      "jawaban_benar": 0,
+      "skor_tkp": null,
+      "pembahasan": "Benih sisa tanaman sebelumnya dapat tumbuh dan mengotori kemurnian varietas.",
+      "tingkat_kesulitan": "belum-dinilai",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Soal orisinal disusun dari PermenPANRB 23/2024, UU 22/2019, PP 26/2021, Permentan 12/2018, Permentan 4/2026",
+        "tautan": "",
+        "label": "Bank orisinal Liam CPNS · riset Fikri"
+      },
+      "pemilik": "fikri",
+      "kualitas": [],
+      "hash": "53a2f468"
+    }
+  ],
+  "materi": [
+    {
+      "judul": "SKB Pengawas Benih Tanaman Terampil (Fikri) — peta materi & sumber",
+      "isi": "FORMASI: Pengawas Benih Tanaman Terampil, Kementerian Pertanian. Jenjang keterampilan untuk D-III (agronomi, budidaya pertanian, perbenihan, perkebunan, teknologi benih, dan sejenisnya). CPNS 2026 membuka 28 kursi PBT: 20 Ahli Pertama (S-1/D-IV) dan 8 Terampil (D-III).\n\nTUGAS: pengawasan perbenihan — penilaian varietas, sertifikasi benih, pengawasan peredaran benih, pengujian mutu benih, penerapan sistem manajemen mutu (PermenPANRB 23/2024).\n\nSKB KEMENTAN: bobot SKB 60% nilai akhir, SKD 40%. SKB CAT 30 Mar–6 Apr 2027 (80/100 soal, 90 menit, benar 5), dan jadwal juga memuat SKB non-CAT 3–12 Apr 2027 yang rinciannya belum diumumkan — pantau casn.pertanian.go.id. Materi SKB disusun instansi pembina (Kementan), belum ada kisi-kisi publik tunggal 2026; peta ini disusun dari tugas jabatan dan regulasi.\n\nPETA MATERI: (1) kelas benih BS/BD/BP/BR dan warna label; (2) sertifikasi: pemeriksaan pendahuluan, inspeksi lapangan, roguing, isolasi, pascapanen; (3) pengujian mutu: kadar air, kemurnian, daya berkecambah, vigor, tetrazolium, sampling; (4) penilaian/pelepasan varietas dan PVT (uji BUSS); (5) peredaran benih: label, standar mutu, sertifikat kompetensi produsen/pengedar; (6) sistem manajemen mutu produsen skala besar; (7) teknologi benih: hibrida, dormansi, kesehatan benih.\n\nSUMBER: PermenPANRB 23/2024 (Jabatan Fungsional di Bidang Pertanian); Pengumuman Kementan B-3728/KP.110/A2/11/2026 (28 Nov 2026); UU 22/2019 Sistem Budi Daya Pertanian Berkelanjutan; PP 26/2021 Penyelenggaraan Bidang Pertanian; Permentan 12/2018 Produksi, Sertifikasi, dan Peredaran Benih Tanaman; Permentan 4/2026 Benih Hortikultura; UU 29/2000 Perlindungan Varietas Tanaman; portal casn.pertanian.go.id dan sscasn.bkn.go.id. Bank soal SKB di profil ini orisinal, disusun dari sumber tersebut, bukan soal resmi BKN.",
+      "sumber": {
+        "berkas": "Riset SKB Pengawas Benih Tanaman Terampil",
+        "asal": "Riset HEPHAESTUS dari regulasi resmi",
+        "tautan": "https://casn.pertanian.go.id",
+        "label": "Riset Fikri · sumber resmi Kementan"
+      },
+      "pemilik": "fikri"
+    }
+  ]
 }
