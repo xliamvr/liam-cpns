@@ -108,7 +108,14 @@
   /* ---------- parser teks bebas (TXT/MD/hasil PDF/DOCX/OCR) ---------- */
   function parseText(text, meta) {
     meta = meta || {};
-    const lines = String(text || "").replace(/\r/g, "").split("\n");
+    let bodyText = String(text || "");
+    /* dokumen model buku latihan: batasi parsing soal pada bagian soal saja,
+       pengantar/materi dan pembahasan tidak ikut jadi soal */
+    const mulai = bodyText.search(/BAGIAN\s*\d+\s*[·\-]\s*SOAL|Kerjakan tanpa lihat kunci/i);
+    const kunciIdx = bodyText.search(/\n\s*KUNCI JAWABAN\s*\n/i);
+    if (mulai >= 0 && kunciIdx > mulai) bodyText = bodyText.slice(mulai, kunciIdx);
+    else if (kunciIdx > 0 && /PEMBAHASAN SOAL\s*\d+/i.test(bodyText)) bodyText = bodyText.slice(0, kunciIdx);
+    const lines = bodyText.replace(/\r/g, "").split("\n");
     const items = [];
     const materi = [];
     let kategori = meta.kategori || null;
@@ -136,8 +143,10 @@
         continue;
       }
 
-      const qStart = line.match(/^(?:soal\s*)?(\d{1,3})\s*[.)]\s+(.+)$/i);
-      const optStart = line.match(/^\(?([A-Ea-e])\s*[.)]\s+(.+)$/);
+      const qStart = line.match(/^(?:soal\s*)?(\d{1,3})\s*[.)]\s+(.+)$/i)
+        || line.match(/^(\d{1,3})\s{2,}(\S.+)$/);
+      const optStart = line.match(/^\(?([A-Ea-e])\s*[.)]\s+(.+)$/)
+        || (cur && cur.opsi.length < 5 ? line.match(/^([A-E])\s{1,3}(\S.+)$/) : null);
       const kunci = line.match(/^(?:kunci(?:\s+jawaban)?|jawaban(?:\s+benar)?)\s*[:\-]\s*\(?([A-Ea-e])\b\.?\s*(.*)$/i);
       const bahas = line.match(/^(?:pembahasan|penjelasan)\s*[:\-]\s*(.*)$/i);
 
@@ -163,6 +172,30 @@
       }
     }
     flush();
+    /* tabel kunci model grid: "No. 1 No. 2 ..." diikuti baris huruf jawaban */
+    const grid = String(text || "").match(/KUNCI JAWABAN([\s\S]{0,3000}?)(?:PEMBAHASAN|\f\s*PDF|\f\s*$|$)/i);
+    if (grid) {
+      const nums = [...grid[1].matchAll(/No\.\s*(\d+)/gi)].map(m => Number(m[1]));
+      const letters = [...grid[1].replace(/No\.\s*\d+/gi, " ").matchAll(/(?:^|\s)([A-E])(?=\s|$)/g)].map(m => m[1]);
+      nums.forEach((n, i) => { if (letters[i] && keyTable[n] === undefined) keyTable[n] = letters[i].charCodeAt(0) - 65; });
+    }
+    /* pembahasan per soal: "PEMBAHASAN SOAL 1 ... JAWABAN: A" */
+    const bahasMap = {};
+    for (const m of String(text || "").matchAll(/PEMBAHASAN SOAL\s*(\d+)([\s\S]*?)(?=PEMBAHASAN SOAL\s*\d+|\f[^\f]*?(?:PENUTUP|SELESAI)|$)/gi)) {
+      const body = m[2].replace(/PDF #\d+[^\n]*/g, " ").replace(/Download aplikasinya[^\n]*/g, " ");
+      const jawab = body.match(/JAWABAN\s*[:\-]\s*([A-E])\b/i);
+      bahasMap[Number(m[1])] = {
+        teks: clean(body.replace(/JAWABAN\s*[:\-]\s*[A-E]\b/i, "")).slice(0, 1200),
+        kunci: jawab ? jawab[1].toUpperCase().charCodeAt(0) - 65 : undefined
+      };
+    }
+    for (const it of items) {
+      const b = bahasMap[it.nomor];
+      if (b) {
+        if (!it.pembahasan && b.teks) it.pembahasan = b.teks;
+        if (it.jawaban_benar === undefined && b.kunci !== undefined) it.jawaban_benar = b.kunci;
+      }
+    }
     for (const it of items)
       if (it.jawaban_benar === undefined && keyTable[it.nomor] !== undefined)
         it.jawaban_benar = keyTable[it.nomor];

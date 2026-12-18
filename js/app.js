@@ -16,14 +16,18 @@
      SKD saja sampai materi formasinya diingesti. */
   const LS_PROFILES = "liamCpnsProfilesV1";
   const PROFILE_BAWAAN = [
-    { id: "liam", nama: "Liam", instansi: "Kementerian Hukum", formasi: "Pengadministrasi Perkantoran", skbBawaan: true },
+    { id: "liam", nama: "Ilham", instansi: "Kementerian Hukum", formasi: "Pengadministrasi Perkantoran", skbBawaan: true },
     { id: "fikri", nama: "Fikri", instansi: "Belum ditentukan", formasi: "Belum ditentukan", skbBawaan: false }
   ];
   let profiles = loadProfiles();
   function loadProfiles() {
     try {
       const d = JSON.parse(localStorage.getItem(LS_PROFILES));
-      if (d && Array.isArray(d.list) && d.list.length) return d;
+      if (d && Array.isArray(d.list) && d.list.length) {
+        const liam = d.list.find(x => x.id === "liam");
+        if (liam && liam.nama === "Liam") liam.nama = "Ilham";
+        return d;
+      }
     } catch (e) {}
     /* migrasi data lama (sebelum multi-pengguna) menjadi milik profil Liam */
     try {
@@ -377,13 +381,17 @@
     const target = state.settings.target;
     const days = Math.max(0, Math.round((new Date(target + "T12:00:00") - new Date(todayStr() + "T12:00:00")) / 86400000));
     const saved = loadSession();
+    const switcher = `<div class="card" style="margin:12px 0"><div class="small muted" style="margin-bottom:8px">Pengguna aktif — ketuk untuk ganti, data tiap orang terpisah:</div>
+      <div class="btn-row">${profiles.list.map(p =>
+        `<button class="btn ${p.id === profile().id ? "" : "ghost"}" data-switch-home="${esc(p.id)}">${esc(p.nama)}${p.id === profile().id ? " · aktif" : ""}</button>`).join("")}
+      </div></div>`;
     const lastSkd = state.sessions.find(s => s.mode === "cat-skd");
     $app.innerHTML = `
       <section class="hero">
         <div class="hero-art" aria-hidden="true">${templeSvg()}</div>
         <div class="kicker">Olympus Forge · xliamvr</div>
         ${profile().id === "liam"
-          ? `<h1>Halo, Liam. Jalurmu sudah terkunci: Pengadministrasi Perkantoran, Kementerian Hukum.</h1>
+          ? `<h1>Halo, Ilham. Jalurmu sudah terkunci: Pengadministrasi Perkantoran, Kementerian Hukum.</h1>
              <p>Pendaftaranmu tercatat 18 Desember 2026 (kebutuhan Umum). Sekarang tugas kita satu: membuat SKD Februari nanti bukan sekadar lolos ambang, tetapi masuk peringkat terbaik maksimal 3 kali formasi agar lanjut ke SKB.</p>`
           : `<h1>Halo, ${esc(profile().nama)}. ${profile().formasi === "Belum ditentukan" ? "Formasimu belum ditentukan — SKD-nya sama untuk semua formasi, jadi mulai dari sini dulu." : `Jalurmu: ${esc(profile().formasi)}, ${esc(profile().instansi)}.`}</h1>
              <p>Progres, soal, dan materimu terpisah dari pengguna lain. ${profile().formasi === "Belum ditentukan" ? "Begitu formasimu jelas, lengkapi di tombol nama di atas, lalu kirim materi SKB-mu lewat tab Ingesti atau ke Liam." : "Target kita: SKD bukan sekadar lolos ambang, tetapi masuk peringkat terbaik maksimal 3 kali formasi agar lanjut ke SKB."}</p>`}
@@ -401,6 +409,7 @@
         ${saved ? `<div class="feedback mid"><strong>Ada sesi belum selesai:</strong> ${esc(saved.title)} (${saved.items.filter(i => i.answer !== null).length}/${saved.items.length} terjawab).
           <div class="btn-row"><button class="btn" id="resumeBtn">Lanjutkan sesi</button><button class="btn ghost" id="dropBtn">Buang sesi</button></div></div>` : ""}
       </section>
+      ${switcher}
 
       <h2>Peta perangmu</h2>
       <div class="card" style="padding:6px 16px"><table>
@@ -433,6 +442,7 @@
         </div>
       </div>
       <p class="small muted" style="text-align:center;margin-top:18px">Liam CPNS ${APP_VERSION} · xliamvr · Olympus Forge<br>Soal latihan orisinal sesuai kisi-kisi, bukan soal resmi BKN.</p>`;
+    $app.querySelectorAll("[data-switch-home]").forEach(b => b.onclick = () => switchProfile(b.dataset.switchHome));
     document.getElementById("ctaDue").onclick = () => due ? startUlangan() : startCampuran(20);
     document.getElementById("ctaCat").onclick = () => go("cat");
     document.getElementById("toJadwal").onclick = () => go("jadwal");
@@ -997,7 +1007,7 @@ Pembahasan: Alasan jawaban benar.</pre>
   /* ---------- profil pengguna ---------- */
   function updateProfileBtn() {
     const b = document.getElementById("profileBtn");
-    if (b) b.textContent = profile().nama;
+    if (b) b.textContent = "Pengguna: " + profile().nama;
   }
   function switchProfile(id) {
     if (id === profiles.active) return go("home");
