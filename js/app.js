@@ -229,6 +229,7 @@
   document.querySelectorAll(".dock-btn").forEach(b => b.addEventListener("click", () => go(b.dataset.view)));
   function go(v) {
     view = v;
+    try { localStorage.setItem("liamCpnsView:" + profiles.active, v); } catch (e) {}
     document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
     requestAnimationFrame(moveDockRing);
     stopTimer();
@@ -448,7 +449,7 @@
     const target = state.settings.target;
     const days = Math.max(0, Math.round((new Date(target + "T12:00:00") - new Date(todayStr() + "T12:00:00")) / 86400000));
     const saved = loadSession();
-    const switcher = `<div class="card" style="margin:12px 0"><div class="small muted" style="margin-bottom:8px">Pengguna aktif — ketuk untuk ganti, data tiap orang terpisah:</div>
+    const switcher = `<div class="card" style="margin:12px 0"><div class="small muted" style="margin-bottom:8px">Pengguna aktif — ketuk untuk ganti, data tiap orang terpisah dan tersimpan otomatis di HP ini:</div>
       <div class="btn-row">${profiles.list.map(p =>
         `<button class="btn ${p.id === profile().id ? "" : "ghost"}" data-switch-home="${esc(p.id)}">${esc(p.nama)}${p.id === profile().id ? " · aktif" : ""}</button>`).join("")}
       </div></div>`;
@@ -1160,7 +1161,23 @@ Pembahasan: Alasan jawaban benar.</pre>
   if (profileBtn) profileBtn.onclick = () => go("profil");
   updateProfileBtn();
   rebuildBank();
-  go("home");
+  /* penyimpanan persisten: progres, sesi, tema, halaman terakhir tidak hilang saat refresh/tutup */
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  const simpanSemua = () => { save(); saveSession(); saveProfiles(); };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") simpanSemua(); });
+  window.addEventListener("pagehide", simpanSemua);
+  window.addEventListener("beforeunload", simpanSemua);
+  const sesiTersimpan = loadSession();
+  if (sesiTersimpan && sesiTersimpan.items && sesiTersimpan.items.length &&
+      sesiTersimpan.items.every(it => byId[it.qid])) {
+    session = sesiTersimpan;
+    renderSession();
+    toast("Sesi terakhir dilanjutkan persis di soal " + (session.idx + 1) + ".");
+  } else {
+    let viewTersimpan = "home";
+    try { viewTersimpan = localStorage.getItem("liamCpnsView:" + profiles.active) || "home"; } catch (e) {}
+    go(["home","materi","latihan","cat","progres","jadwal","ingesti","profil"].includes(viewTersimpan) ? viewTersimpan : "home");
+  }
   loadImportAsync(); loadSharedAsync();
   /* bank tambahan dari repo: hasil ingesti yang di-push Hephaestus */
   if (location.protocol.startsWith("http")) {
